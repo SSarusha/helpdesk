@@ -1,0 +1,14 @@
+
+# Environment and sensitive configuration
+.env
+.env.*
+*.env
+backend/.env.txt
+
+# Dependencies
+vendor/
+node_modules/
+
+# Temporary files
+*.log
+.DS_Store

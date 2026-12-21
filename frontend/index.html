@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SLR IT Support Help Desk System</title>
+    <link rel="icon" type="image/png" href="img/slr_favicon.png">
+    <script src="js/core/api.js"></script>
+    <script src="js/core/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await window.auth.getSession();
+            if (user && user.role_name === 'SYSTEM_USER') {
+                window.location.replace('officer-dashboard.html');
+            } else if (user && user.role_name === 'SUBJECT') {
+                window.location.replace('subject-dashboard.html');
+            } else if (user && (user.role_name === 'ADMIN' || user.role_name === 'SUPER_ADMIN')) {
+                window.location.replace('admin-dashboard.html');
+            } else if (user && user.role_name === 'TECHNICIAN') {
+                window.location.replace('technician-dashboard.html');
+            } else {
+                window.location.replace('login.html');
+            }
+        });
+    </script>
+</head>
+<body style="background: #f2f0ed; color: #2b2524; font-family: 'Segoe UI', Arial, sans-serif; display: grid; place-items: center; min-height: 100vh;">
+    <p style="color: #73828b; font-size: 14px;">Connecting to SLR IT Support Help Desk System…</p>
+</body>
+</html>

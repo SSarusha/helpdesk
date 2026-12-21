@@ -1,0 +1,515 @@
+.network-card {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border: 1px solid #e5e2dc;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(43, 37, 36, 0.06);
+}
+
+.network-records-card {
+    margin-top: 20px;
+}
+
+.network-card::before {
+    display: none !important;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #772221 0%, #982c2b 35%, #db7d39 70%, #fbba6e 100%);
+    content: "";
+}
+
+.network-card-heading,
+.network-admin-heading,
+.network-toolbar,
+.network-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.network-card-heading {
+    margin-bottom: 20px;
+}
+
+.network-eyebrow {
+    color: #982c2b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.network-card-heading h2 {
+    margin: 5px 0;
+    color: #2b2524;
+    font-size: 20px;
+}
+
+.network-muted {
+    margin: 0;
+    color: #746d6a;
+    font-size: 13px;
+}
+
+.network-message {
+    min-height: 20px;
+    margin: 0 0 12px;
+    color: #3e6c46;
+    font-size: 14px;
+}
+
+.network-message.is-error {
+    color: #982c2b;
+}
+
+.network-message.is-success {
+    color: #3e6c46;
+}
+
+.network-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.network-field {
+    display: grid;
+    gap: 7px;
+    color: #3b3331;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.network-field strong {
+    color: #982c2b;
+}
+
+.network-field input,
+.network-field select,
+.network-toolbar input,
+.network-table input,
+.network-table select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #dcd7d2;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #292524;
+    font: inherit;
+}
+
+.network-field input:focus,
+.network-field select:focus,
+.network-toolbar input:focus,
+.network-table input:focus,
+.network-table select:focus {
+    border-color: #982c2b;
+    outline: 2px solid rgba(152, 44, 43, 0.16);
+}
+
+.network-form-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-top: 2px;
+}
+
+.network-primary-button,
+.network-secondary-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.network-primary-button {
+    background: #982c2b;
+    color: #ffffff;
+}
+
+.network-primary-button:hover:not(:disabled) {
+    background: #772221;
+}
+
+.network-secondary-button {
+    border-color: #dcd7d2;
+    background: #ffffff;
+    color: #3b3331;
+}
+
+.network-delete-button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border: 1px solid #982c2b;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #772221;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.network-delete-button:hover:not(:disabled) {
+    background: #fff4f2;
+}
+
+.network-row-actions .network-secondary-button,
+.network-row-actions .network-delete-button {
+    min-height: 32px;
+    padding: 5px 9px;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.network-primary-button:disabled,
+.network-secondary-button:disabled,
+.network-delete-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.network-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.network-toolbar {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.network-toolbar input {
+    width: min(320px, 100%);
+}
+
+.network-toolbar .network-muted {
+    margin-right: auto;
+}
+
+.network-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid #ebe7e2;
+    border-radius: 7px;
+}
+
+.network-table {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.network-table th,
+.network-table td {
+    padding: 10px;
+    border-bottom: 1px solid #eeeae6;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.network-table thead th {
+    background: #f7f5f2;
+    color: #605855;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.network-table tbody th {
+    min-width: 185px;
+    color: #292524;
+    font-size: 13px;
+}
+
+.network-table tbody th small {
+    display: block;
+    margin-top: 4px;
+    color: #746d6a;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.network-table input,
+.network-table select {
+    min-width: 145px;
+    font-size: 13px;
+}
+
+.network-table tr.is-changed {
+    background: #fffaf3;
+}
+
+.network-updated-cell {
+    min-width: 155px;
+    color: #746d6a;
+    font-size: 12px;
+}
+
+.network-empty-cell {
+    padding: 24px !important;
+    color: #746d6a;
+    text-align: center !important;
+}
+
+.network-records-table {
+    min-width: 1020px;
+}
+
+.network-history-table {
+    min-width: 920px;
+}
+
+.network-admin-history-table {
+    min-width: 1220px;
+}
+
+.network-records-table td:last-child {
+    min-width: 170px;
+}
+
+.network-admin-records-table {
+    min-width: 0;
+    width: 100%;
+}
+
+.network-record-status {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #edf5ee;
+    color: #35643d;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.network-record-status.is-expired {
+    background: #f9e9e7;
+    color: #772221;
+}
+
+.network-readonly-label {
+    color: #746d6a;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+    .network-card {
+        padding: 18px;
+    }
+
+    .network-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .network-form-actions {
+        grid-column: auto;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .network-admin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .network-toolbar .network-muted {
+        width: 100%;
+    }
+}
+
+.network-connections-section {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 14px;
+}
+
+.network-connections-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b3331;
+}
+
+.network-connections-list {
+    display: grid;
+    gap: 14px;
+}
+
+.network-connection-row {
+    border: 1px solid #dfd9d5;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background: #faf8f6;
+    display: grid;
+    gap: 12px;
+}
+
+.network-connection-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.network-connection-row-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #772221;
+}
+
+dialog#admin-network-dialog,
+dialog#branch-network-dialog {
+    width: min(820px, calc(100vw - 24px));
+    max-width: 820px;
+}
+
+#admin-network-dialog .dialog-header,
+#branch-network-dialog .dialog-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.network-dialog-content {
+    width: 100%;
+    max-width: 100%;
+}
+
+.network-connection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1024px) {
+    .network-connection-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .network-connection-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.network-dept-group-row td {
+    background: #f5f2ef;
+    color: #772221;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 9px 14px;
+    border-top: 1px solid #e4ded9;
+    border-bottom: 1px solid #e4ded9;
+}
+
+.network-branch-cell {
+    vertical-align: top;
+    min-width: 220px;
+}
+
+.network-branch-contact {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #5f5754;
+    line-height: 1.4;
+}
+
+.network-branch-conn-count {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f2ede9;
+    color: #5f5754;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.network-branch-conn-stack {
+    display: grid;
+    gap: 8px;
+}
+
+.network-conn-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e6e0db;
+    border-radius: 6px;
+    background: #fcfbfa;
+}
+
+.network-conn-main {
+    display: grid;
+    gap: 4px;
+}
+
+.network-conn-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #2b2524;
+}
+
+.network-provider-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #772221;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.network-conn-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #6b6360;
+}
+
+@media (max-width: 720px) {
+    .network-conn-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

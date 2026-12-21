@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Technician Workspace | SLR IT Support Help Desk System</title>
+    <link rel="icon" type="image/png" href="img/slr_favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=34">
+    <link rel="stylesheet" href="css/base.css?v=38">
+    <link rel="stylesheet" href="css/layout.css?v=38">
+    <link rel="stylesheet" href="css/components.css?v=47">
+    <link rel="stylesheet" href="css/modals.css?v=38">
+    <link rel="stylesheet" href="css/admin.css?v=40">
+    <link rel="stylesheet" href="css/refinements.css?v=54">
+    <link rel="stylesheet" href="css/admin-refinements.css?v=36">
+    <script src="js/core/asset-type-picker.js?v=1" defer></script>
+</head>
+
+<body class="dashboard-page admin-page technician-page">
+    <noscript>
+        <div style="padding: 16px 24px; background: #982c2b; color: #ffffff; text-align: center; font-weight: 600;">
+            JavaScript is required to run the SLR IT Support Help Desk System Technician Workspace. Please enable JavaScript in your browser.
+        </div>
+    </noscript>
+    <!-- Topbar: Flat 2D, Clean Page Title, User Profile Badge, Sign Out -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="dashboard-sidebar" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <span class="topbar-page-title" id="topbar-active-title">Overview</span>
+        </div>
+
+        <div class="topbar-user">
+            <button type="button" class="user-profile-badge" id="technician-profile-badge" aria-label="Open profile and account settings" aria-haspopup="dialog">
+                <span class="user-avatar-circle" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </span>
+                <span class="user-meta">
+                    <strong id="technician-user-name">ICT Technician</strong>
+                    <span class="user-unit-wrap">
+                        <span class="role-pill">Technician</span>
+                        <span class="unit-name" id="technician-org-unit">Workshop / Field Operations</span>
+                    </span>
+                </span>
+                <span class="user-status-mark" aria-label="Account verified">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.414L8.5 12.086l6.793-6.793a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                </span>
+            </button>
+
+            <button type="button" class="signout-btn" id="signout-button" aria-label="Sign out of the system">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h6a1 1 0 100-2H4V5h5a1 1 0 100-2H3zm9.707 4.293a1 1 0 010 1.414L10.414 11H17a1 1 0 110 2h-6.586l2.293 2.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span>Sign out</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-app-layout">
+        <!-- Side Navigation Bar (View Switcher) -->
+        <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="Technician Navigation">
+            <!-- Pinned Ambient Train Platform Artwork at Bottom of Sidebar -->
+            <div class="sidebar-bottom-art" aria-hidden="true"></div>
+            <div class="sidebar-gradient-overlay" aria-hidden="true"></div>
+
+            <!-- Brand Header: 24px Top Padding, Crisp Professional Typography -->
+            <a href="technician-dashboard.html" class="rail-brand" aria-label="SLR IT Support Help Desk System">
+                <span class="rail-mark">
+                    <img src="img/slr_logo_transparent.png" alt="Sri Lanka Railways Crest" width="36" height="36">
+                </span>
+                <span class="rail-titles">
+                    <strong>Sri Lanka Railways</strong>
+                    <small>IT Support Help Desk System</small>
+                </span>
+            </a>
+
+            <div class="sidebar-nav-group">
+                <span class="sidebar-heading">Technician Desk</span>
+                <nav class="sidebar-nav" id="technician-sidebar-nav">
+                    <button type="button" class="sidebar-nav-item active" data-view="overview" aria-controls="view-overview" aria-current="page">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                        </svg>
+                        <span>Overview</span>
+                    </button>
+                    <button type="button" class="sidebar-nav-item" data-view="tickets" aria-controls="view-tickets">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                            <path fill-rule="evenodd"
+                                d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span>Assigned tickets</span>
+                        <span class="nav-badge-pill" id="nav-pending-ack-badge" style="display: none;">0</span>
+                    </button>
+                    <button type="button" class="sidebar-nav-item" data-view="maintenance" aria-controls="view-maintenance">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span>Maintenance</span>
+                        <span class="nav-badge-pill" id="nav-maint-badge" style="display: none;">0</span>
+                    </button>
+                    <button type="button" class="sidebar-nav-item" data-view="assets" aria-controls="view-assets">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path fill-rule="evenodd"
+                                d="M7 2a1 1 0 00-.707.293l-4 4a1 1 0 000 1.414l4 4a1 1 0 001.414-1.414L4.414 7H14a3 3 0 013 3v2a1 1 0 102 0v-2a5 5 0 00-5-5H4.414l3.293-3.293A1 1 0 007 2zm6 16a1 1 0 00.707-.293l4-4a1 1 0 000-1.414l-4-4a1 1 0 00-1.414 1.414L15.586 13H6a3 3 0 01-3-3V8a1 1 0 10-2 0v2a5 5 0 005 5h9.586l-3.293 3.293a1 1 0 000 1.414z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <span>Assets &amp; scanner</span>
+                    </button>
+                    <button type="button" class="sidebar-nav-item" data-view="reassignments" aria-controls="view-reassignments">
+                        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 10-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z" />
+                        </svg>
+                        <span>Reassignments</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="dashboard-content">
+            <p class="global-message" id="technician-global-message" role="status" aria-live="polite"></p>
+
+            <!-- ===============================================================
+                 VIEW 1: DESK OVERVIEW
+                 =============================================================== -->
+            <div class="admin-view-panel active" id="view-overview" role="region" aria-label="Technician Desk Overview">
+                <div class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 class="page-title">Overview</h1>
+                        <p class="header-desc">Active diagnostic queues, scheduled maintenance visits, and live work session timers.</p>
+                    </div>
+                    <div class="header-actions">
+                        <span class="scope-pill" id="tech-in-transit-pill" style="display: none; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-weight: 600; cursor: pointer;" title="Click to view equipment in transit to workshop">
+                            <span id="tech-in-transit-count">0</span> in transit
+                        </span>
+                        <span class="last-refreshed-hint" id="overview-last-refreshed">Updated just now</span>
+                        <button type="button" class="btn-action-outline" id="overview-refresh-btn" title="Refresh desk overview">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span>Refresh Desk</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Active Work Session Banner (Dynamic) -->
+                <div class="admin-panel-card" id="active-work-session-card" style="display: none; margin-bottom: 20px;">
+                    <div class="admin-panel-header" style="border-bottom: none; padding: 16px 20px;">
+                        <div class="header-titles">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <span class="badge badge-warning" style="background: #fef3c7; color: #92400e; border: 1px solid #f3d5a5; font-weight: 600;">Active Work Session</span>
+                                <strong id="active-session-ticket-number" style="font-size: 15px; color: #1f2937;">TKT-0000</strong>
+                            </div>
+                            <span class="header-sub" id="active-session-details">Diagnostic and repair work in progress...</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <div style="text-align: right;">
+                                <span style="font-size: 11px; color: #6b7280; display: block;">Session Time</span>
+                                <strong id="active-session-timer" style="font-size: 18px; font-variant-numeric: tabular-nums; color: #1f2937;">00:00:00</strong>
+                            </div>
+                            <button type="button" class="btn-action-primary" id="active-session-open-btn">
+                                <span>Open Workspace</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technician KPI Metrics -->
+                <section class="admin-kpi-grid" aria-label="Technician Statistics">
+                    <article class="admin-kpi-card" data-drilldown="tickets-assigned" role="button" tabindex="0" title="Click to view pending acknowledgement tickets">
+                        <div class="kpi-card-head">
+                            <span class="kpi-label">Pending Acknowledgement</span>
+                            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg></span>
+                        </div>
+                        <span class="kpi-number" id="stat-pending-ack" style="color: var(--slr-maroon);">0</span>
+                        <span class="kpi-hint">New ticket assignments</span>
+                    </article>
+                    <article class="admin-kpi-card" data-drilldown="tickets-working" role="button" tabindex="0" title="Click to view active repairs in progress">
+                        <div class="kpi-card-head">
+                            <span class="kpi-label">In Progress (Working)</span>
+                            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg></span>
+                        </div>
+                        <span class="kpi-number" id="stat-working-repairs" style="color: var(--slr-ochre);">0</span>
+                        <span class="kpi-hint">Timer active repairs</span>
+                    </article>
+                    <article class="admin-kpi-card" data-drilldown="tickets-active" role="button" tabindex="0" title="Click to view all active assigned tickets">
+                        <div class="kpi-card-head">
+                            <span class="kpi-label">Active Assigned Tickets</span>
+                            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h6a1 1 0 100-2H7zm0 4a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg></span>
+                        </div>
+                        <span class="kpi-number" id="stat-active-tickets">0</span>
+                        <span class="kpi-hint">Assigned, acknowledged, or working</span>
+                    </article>
+                    <article class="admin-kpi-card" data-drilldown="maintenance" role="button" tabindex="0" title="Click to view scheduled maintenance visits">
+                        <div class="kpi-card-head">
+                            <span class="kpi-label">Scheduled Maintenance</span>
+                            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg></span>
+                        </div>
+                        <span class="kpi-number" id="stat-scheduled-visits" style="color: #2e7d32;">0</span>
+                        <span class="kpi-hint">Upcoming field visits</span>
+                    </article>
+                    <article class="admin-kpi-card" data-drilldown="tickets-completed" role="button" tabindex="0" title="Click to view completed repair work">
+                        <div class="kpi-card-head">
+                            <span class="kpi-label">Completed Repairs</span>
+                            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+                        </div>
+                        <span class="kpi-number" id="stat-completed-repairs">0</span>
+                        <span class="kpi-hint">Resolved and awaiting submitter acceptance</span>
+                    </article>
+                </section>
+
+                <!-- Two-Column Operational Split -->
+                <div class="admin-overview-grid">
+                    <!-- Left: Active Assigned Tickets Feed -->
+                    <div class="admin-panel-card overview-feed-card">
+                        <div class="admin-panel-header">
+                            <div class="header-titles">
+                                <h2>Active Incident Tickets</h2>
+                                <span class="header-sub">Tickets requiring immediate diagnostic attention</span>
+                            </div>
+                            <span class="chart-metric-pill" id="overview-tickets-count-pill">0 Tickets</span>
+                        </div>
+                        <div class="overview-feed-list" id="overview-tickets-feed" aria-live="polite">
+                            <div style="padding: 32px 20px; text-align: center; color: #7a7371;">Loading assigned tickets…</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Upcoming Scheduled Maintenance Visits -->
+                    <div class="admin-panel-card overview-action-card">
+                        <div class="admin-panel-header">
+                            <div class="header-titles">
+                                <h2>Preventive Maintenance Visits</h2>
+                                <span class="header-sub">Assigned scheduled inspection rounds</span>
+                            </div>
+                            <span class="chart-metric-pill" id="overview-visits-count-pill">0 Visits</span>
+                        </div>
+                        <div class="tech-snapshot-list" id="overview-visits-list" aria-live="polite">
+                            <div style="padding: 32px 20px; text-align: center; color: #7a7371;">Loading scheduled visits…</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 VIEW 2: ASSIGNED TICKETS WORKSPACE
+                 =============================================================== -->
+            <div class="admin-view-panel" id="view-tickets" role="region" aria-label="Assigned Tickets">
+                <div class="dashboard-header-block">
+                    <div class="header-intro">
+                        <div class="header-badge-row">
+                        </div>
+                        <h1 class="page-title">Assigned tickets</h1>
+                        <p class="header-desc">Acknowledge assignments, manage work timers, log equipment handovers, track dependencies, and record verified resolution.</p>
+                    </div>
+                </div>
+
+                <!-- Subnav Tabs for Ticket Queues -->
+                <div class="tech-subnav-tabs" id="technician-ticket-tabs" role="tablist" style="margin-bottom: 20px;">
+                    <button type="button" class="btn-filter-tab active" data-tab="active">Active Repairs <span class="tab-count-badge" id="tab-count-active">0</span></button>
+                    <button type="button" class="btn-filter-tab" data-tab="assigned">Awaiting Acknowledgement <span class="tab-count-badge" id="tab-count-assigned">0</span></button>
+                    <button type="button" class="btn-filter-tab" data-tab="in_transit">In Transit <span class="tab-count-badge" id="in-transit-tab-count">0</span></button>
+                    <button type="button" class="btn-filter-tab" data-tab="working">In Progress <span class="tab-count-badge" id="tab-count-working">0</span></button>
+                    <button type="button" class="btn-filter-tab" data-tab="completed">Resolved / Completed <span class="tab-count-badge" id="tab-count-completed">0</span></button>
+                    <button type="button" class="btn-filter-tab" data-tab="all">All Assigned <span class="tab-count-badge" id="tab-count-all">0</span></button>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="admin-toolbar-row">
+                        <div class="admin-search-box">
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <input type="search" id="technician-ticket-search" placeholder="Search ticket #, serial number, problem or worker..." aria-label="Search tickets">
+                        </div>
+                        <div class="admin-filters-wrap">
+                            <button type="button" class="btn-action-outline" id="refresh-tickets-btn">Refresh Tickets</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket &amp; Severity</th>
+                                    <th>Fault &amp; Affected Staff</th>
+                                    <th>Hardware Asset</th>
+                                    <th>Facility</th>
+                                    <th>Status</th>
+                                    <th>Work Timer</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="technician-tickets-tbody" aria-live="polite">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #7a7371; padding: 32px;">Loading tickets…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="pagination" id="technician-tickets-pagination" style="margin-top: 16px; justify-content: flex-end; display: flex;"></nav>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 VIEW 3: SCHEDULED MAINTENANCE VIEW
+                 =============================================================== -->
+            <div class="admin-view-panel" id="view-maintenance" role="region" aria-label="Scheduled Maintenance">
+                <div class="dashboard-header-block">
+                    <div class="header-intro">
+                        <div class="header-badge-row">
+                        </div>
+                        <h1 class="page-title">Maintenance</h1>
+                        <p class="header-desc">Inspect equipment across railway facilities and depots, log service jobs, verify conditions, and generate linked follow-up tickets for unresolved defects.</p>
+                    </div>
+                </div>
+
+                <div class="tech-subnav-tabs" id="technician-maintenance-tabs" role="tablist" style="margin-bottom: 20px;">
+                    <button type="button" class="btn-filter-tab active" data-tab="all">All My Visits</button>
+                    <button type="button" class="btn-filter-tab" data-tab="in_progress">In Progress</button>
+                    <button type="button" class="btn-filter-tab" data-tab="scheduled">Scheduled</button>
+                    <button type="button" class="btn-filter-tab" data-tab="completed">Completed</button>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="admin-toolbar-row">
+                        <div class="admin-search-box">
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <input type="search" id="technician-maint-search" placeholder="Search operating facility or notes..." aria-label="Search visits">
+                        </div>
+                        <div class="admin-filters-wrap">
+                            <button type="button" class="btn-action-outline" id="refresh-maintenance-btn">Refresh Visits</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Visit Date &amp; ID</th>
+                                    <th>Operating Facility</th>
+                                    <th>Attendees</th>
+                                    <th>Service Jobs</th>
+                                    <th>Status</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="technician-maintenance-tbody" aria-live="polite">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #7a7371; padding: 32px;">Loading maintenance visits…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav class="pagination" id="technician-maintenance-pagination" style="margin-top: 16px; justify-content: flex-end; display: flex;"></nav>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 VIEW 4: ASSETS & SCANNER VIEW
+                 =============================================================== -->
+            <div class="admin-view-panel" id="view-assets" role="region" aria-label="Assets and Scanner">
+                <div class="dashboard-header-block">
+                    <div class="header-intro">
+                        <div class="header-badge-row">
+                        </div>
+                        <h1 class="page-title">Assets &amp; scanner</h1>
+                        <p class="header-desc">Search equipment serial numbers, scan hardware barcodes/QR codes with your camera, view condition history, or register unregistered assets on-site.</p>
+                    </div>
+                    <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+                        <button type="button" class="btn-action-outline" id="open-register-asset-btn" title="Register an unregistered on-site asset">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" style="margin-right: 4px;" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Register New Asset</span>
+                        </button>
+                        <button type="button" class="btn-action-primary" id="open-camera-scanner-btn">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" style="margin-right: 6px;" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1zM11 11h2v2h-2v-2zm4 0h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 0h2v2h-2v-2z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Scan Barcode / QR</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="admin-toolbar-row">
+                        <div class="admin-search-box">
+                            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <input type="search" id="technician-asset-search" placeholder="Search serial number, model or description..." aria-label="Search assets">
+                        </div>
+                        <div class="admin-filters-wrap">
+                            <select id="technician-asset-condition-filter" class="admin-select" aria-label="Filter by condition">
+                                <option value="all">All Conditions</option>
+                                <option value="working">Working</option>
+                                <option value="faulty">Faulty</option>
+                                <option value="unrepairable">Unrepairable</option>
+                            </select>
+                            <button type="button" class="btn-action-outline" id="refresh-assets-btn">Refresh Assets</button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Serial Number</th>
+                                    <th>Hardware Type &amp; Model</th>
+                                    <th>Operating Facility</th>
+                                    <th>Condition</th>
+                                    <th>Lifecycle Status</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="technician-assets-tbody" aria-live="polite">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #7a7371; padding: 32px;">Loading railway assets…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===============================================================
+                 VIEW 5: REASSIGNMENT REQUESTS VIEW
+                 =============================================================== -->
+            <div class="admin-view-panel" id="view-reassignments" role="region" aria-label="Reassignment Requests">
+                <div class="dashboard-header-block">
+                    <div class="header-intro">
+                        <div class="header-badge-row">
+                        </div>
+                        <h1 class="page-title">Reassignments</h1>
+                        <p class="header-desc">Track status and supervisory feedback on ticket reassignments submitted to administration.</p>
+                    </div>
+                </div>
+
+                <div class="admin-panel-card">
+                    <div class="table-toolbar-container" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+                        <div class="filter-tab-group" id="technician-reassign-tabs" role="tablist" aria-label="Filter reassignment requests by status">
+                            <button type="button" class="btn-filter-tab active" data-tab="all" role="tab" aria-selected="true">All Requests</button>
+                            <button type="button" class="btn-filter-tab" data-tab="pending" role="tab" aria-selected="false">Pending</button>
+                            <button type="button" class="btn-filter-tab" data-tab="approved" role="tab" aria-selected="false">Approved</button>
+                            <button type="button" class="btn-filter-tab" data-tab="rejected" role="tab" aria-selected="false">Rejected</button>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <input type="search" id="technician-reassign-search" class="filter-search-input" placeholder="Search ticket, asset, reason…" aria-label="Search reassignment requests" style="width: 240px; padding: 6px 12px; font-size: 13px; border: 1px solid var(--slr-border, #bfbdbc); border-radius: 4px;">
+                            <button type="button" class="btn-toolbar-refresh" id="refresh-reassignments-btn" title="Refresh reassignment requests">
+                                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+                                </svg>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-table-container">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ticket Number</th>
+                                    <th>Hardware Asset</th>
+                                    <th>Reassignment Reason</th>
+                                    <th>Proposed Tech</th>
+                                    <th>Requested Date</th>
+                                    <th>Status &amp; Reviewer</th>
+                                    <th>Supervisory Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="technician-reassignments-tbody" aria-live="polite">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: #7a7371; padding: 32px;">Loading reassignment requests…</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================
+         MODALS & DIALOGS
+         =================================================================== -->
+
+    <!-- 1. TICKET DOSSIER WORKSPACE DIALOG -->
+    <dialog class="app-dialog modal-dialog-lg" id="ticket-dossier-dialog" aria-labelledby="dossier-ticket-title">
+        <div class="dialog-content">
+            <div class="dialog-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+                        <span class="badge" id="dossier-ticket-severity">High</span>
+                        <span class="status-badge" id="dossier-ticket-status">Assigned</span>
+                        <h2 id="dossier-ticket-title" style="margin: 0; font-size: 18px;">Ticket TKT-0000</h2>
+                    </div>
+                    <p class="dialog-sub" id="dossier-ticket-subtitle">Incident diagnostic, physical handover tracking, and resolution dossier.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn-action-outline btn-action-compact" id="dossier-print-btn" title="Print official ticket summary">Print Ticket</button>
+                    <button type="button" class="btn-inspect-close" id="close-dossier-top-btn" aria-label="Close dialog">&times;</button>
+                </div>
+            </div>
+
+            <div class="dialog-body" style="padding: 18px 22px; max-height: calc(85vh - 120px); overflow-y: auto;">
+                <!-- 1. Visual Lifecycle Stepper (Assigned -> Accepted -> Working -> Resolved) -->
+                <div class="lifecycle-stepper" id="dossier-lifecycle-stepper" aria-label="Ticket progress stages">
+                    <div class="lifecycle-step" id="step-assigned">
+                        <div class="lifecycle-step-num">1</div>
+                        <span class="lifecycle-step-label">Assigned</span>
+                    </div>
+                    <div class="lifecycle-connector" id="conn-1"></div>
+                    <div class="lifecycle-step" id="step-accepted">
+                        <div class="lifecycle-step-num">2</div>
+                        <span class="lifecycle-step-label">Accepted</span>
+                    </div>
+                    <div class="lifecycle-connector" id="conn-2"></div>
+                    <div class="lifecycle-step" id="step-working">
+                        <div class="lifecycle-step-num">3</div>
+                        <span class="lifecycle-step-label">Working</span>
+                    </div>
+                    <div class="lifecycle-connector" id="conn-3"></div>
+                    <div class="lifecycle-step" id="step-resolved">
+                        <div class="lifecycle-step-num">4</div>
+                        <span class="lifecycle-step-label">Resolved</span>
+                    </div>
+                </div>
+
+                <!-- 2. Context-Sensitive Next Action Banner -->
+                <div class="dossier-action-banner" id="dossier-action-banner">
+                    <div class="dossier-action-info">
+                        <span class="dossier-action-icon" id="dossier-banner-icon"></span>
+                        <div>
+                            <div class="dossier-action-title" id="dossier-banner-title">Current Workflow State</div>
+                            <p class="dossier-action-sub" id="dossier-banner-sub">Loading active workflow session details...</p>
+                        </div>
+                    </div>
+                    <div class="dossier-action-buttons" id="dossier-banner-actions">
+                        <div id="dossier-timer-wrap" style="display: none; font-variant-numeric: tabular-nums; margin-right: 8px;" title="Active technician repair time since starting work on this ticket">
+                            <span style="font-size: 11px; color: #7a7371;">Active Work:</span>
+                            <strong id="dossier-timer-text" style="color: var(--slr-maroon-dark); font-size: 15px;">00:00:00</strong>
+                        </div>
+                        <button type="button" class="btn-action-primary" id="dossier-accept-start-btn" style="display: none; background: #2e7d32;">
+                            Accept &amp; Start Work
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-ack-btn" style="display: none;">
+                            Acknowledge Assignment
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-start-work-btn" style="display: none; background: #2e7d32;">
+                            Start Active Work
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-conclude-insp-btn" style="display: none; background: var(--slr-maroon, #982c2b);">
+                            Complete Inspection
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-end-remote-btn" style="display: none; background: #0284c7; color: #ffffff;">
+                            Conclude Remote Session
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-resolve-btn" style="display: none; background: #2e7d32; color: #ffffff;">
+                            Mark as Fixed
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-confirm-rcv-btn" style="display: none; background: #0369a1; color: #ffffff;">
+                            Confirm Device Received
+                        </button>
+                        <button type="button" class="btn-action-primary" id="dossier-ready-collect-btn" style="display: none; background: var(--slr-maroon); color: #ffffff;">
+                            Mark Ready for Collection
+                        </button>
+
+                        <!-- Overflow More Actions Dropdown -->
+                        <div class="dossier-more-actions-wrap" id="dossier-more-actions-wrap" style="position: relative; display: inline-block;">
+                            <button type="button" class="btn btn--secondary btn--sm" id="dossier-more-actions-toggle" aria-expanded="false" aria-haspopup="true">
+                                More Actions ▾
+                            </button>
+                            <div class="dossier-more-dropdown" id="dossier-more-dropdown" style="display: none; position: absolute; right: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid var(--slr-platinum, #bfbdbc); border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 100; min-width: 220px; padding: 6px; flex-direction: column; gap: 4px;">
+                                <button type="button" class="btn-action-primary" id="dossier-remote-btn" style="display: none; background: #0284c7; width: 100%; text-align: left;">
+                                    Remote Session
+                                </button>
+                                <button type="button" class="btn-action-outline" id="dossier-begin-insp-btn" style="display: none; width: 100%; text-align: left;">
+                                    Record Inspection
+                                </button>
+                                <button type="button" class="btn-action-outline" id="dossier-req-handover-btn" style="display: none; width: 100%; text-align: left;">
+                                    Request Workshop Handover
+                                </button>
+                                <button type="button" class="btn-action-outline btn-action-compact" id="dossier-dependency-btn" style="width: 100%; text-align: left;">
+                                    + Add Dependency
+                                </button>
+                                <button type="button" class="btn-action-outline btn-action-compact" id="dossier-reassign-btn" style="width: 100%; text-align: left;">
+                                    Request Reassignment
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Centralized Technician Workspace Navigation Deck -->
+                <div class="dossier-workspace-hub">
+                    <div class="dossier-toolbar-row">
+                        <div class="dossier-toolbar-title">
+                            <span class="toolbar-hint">Select a module below to inspect records or launch diagnostics</span>
+                        </div>
+                        <div class="dossier-quick-actions" role="toolbar" aria-label="Technician quick actions">
+                            <button type="button" class="btn-action-primary btn-action-compact" id="hub-confirm-rcv-btn" style="display: none; background: #0369a1; border-color: #0369a1; color: #fff;">Confirm Device Received</button>
+                            <button type="button" class="btn-action-primary btn-action-compact" id="hub-add-inspection-btn">+ Log Inspection</button>
+                            <button type="button" class="btn-action-outline btn-action-compact" id="hub-new-remote-btn">+ Remote Session</button>
+                            <button type="button" class="btn-action-outline btn-action-compact" id="hub-req-handover-btn">Request Handover</button>
+                            <button type="button" class="btn-action-outline btn-action-compact" id="hub-add-dep-btn">+ Add Dependency</button>
+                        </div>
+                    </div>
+
+                    <!-- Institutional Module Selector Cards -->
+                    <div class="dossier-modules-grid" role="tablist" aria-label="Technician workspace module tabs">
+                        <!-- Module 1: Details & Hardware -->
+                        <article class="dossier-module-card active" data-tab="details" role="tab" aria-selected="true" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Incident &amp; Hardware</span>
+                                <span class="module-status-pill">Overview</span>
+                            </div>
+                            <div class="module-card-metric">Fault Specs</div>
+                            <p class="module-card-desc">Hardware details, submitter &amp; location</p>
+                        </article>
+
+                        <!-- Module 2: Diagnostic Inspections -->
+                        <article class="dossier-module-card" data-tab="inspections" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Diagnostic Checks</span>
+                                <span class="module-status-pill" id="hub-insp-count">0 Logs</span>
+                            </div>
+                            <div class="module-card-metric">Inspections</div>
+                            <p class="module-card-desc">Bench tests, observations &amp; findings</p>
+                        </article>
+
+                        <!-- Module 3: Remote Support -->
+                        <article class="dossier-module-card" data-tab="remote" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Remote Support</span>
+                                <span class="module-status-pill" id="hub-remote-count">0 Sessions</span>
+                            </div>
+                            <div class="module-card-metric">AnyDesk</div>
+                            <p class="module-card-desc">Remote assistance &amp; live diagnostics</p>
+                        </article>
+
+                        <!-- Module 4: Workshop Handover -->
+                        <article class="dossier-module-card" data-tab="handover" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Workshop Custody</span>
+                                <span class="module-status-pill" id="hub-custody-status">On Site</span>
+                            </div>
+                            <div class="module-card-metric">Equipment Custody</div>
+                            <p class="module-card-desc">Physical transit, gate pass &amp; custody</p>
+                        </article>
+
+                        <!-- Module 5: Repair Dependencies -->
+                        <article class="dossier-module-card" data-tab="dependencies" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Dependencies</span>
+                                <span class="module-status-pill" id="hub-dep-count">0 Blockers</span>
+                            </div>
+                            <div class="module-card-metric">Parts &amp; Vendors</div>
+                            <p class="module-card-desc">Procurement blockers &amp; vendor servicing</p>
+                        </article>
+
+                        <!-- Module 6: Audit History -->
+                        <article class="dossier-module-card" data-tab="audit" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Audit History</span>
+                                <span class="module-status-pill" id="hub-event-count">0 Events</span>
+                            </div>
+                            <div class="module-card-metric">Activity Log</div>
+                            <p class="module-card-desc">Immutable chronological ticket timeline</p>
+                        </article>
+
+                        <!-- Module 7: Asset Condition -->
+                        <article class="dossier-module-card" data-tab="condition" role="tab" aria-selected="false" tabindex="0">
+                            <div class="module-card-head">
+                                <span class="kpi-label">Asset Condition</span>
+                                <span class="module-status-pill" id="hub-cond-count">0 Records</span>
+                            </div>
+                            <div class="module-card-metric">Equipment History</div>
+                            <p class="module-card-desc">Historical physical assessments</p>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Tabbed Panels Container -->
+                <div class="dossier-panels-wrap">
+                    <!-- Panel 1: Details & Hardware -->
+                    <div class="dossier-panel active" id="dossier-panel-details">
+                        <!-- 3. Problem Summary & Hardware Specifications -->
+                        <div class="form-grid-2col" style="margin-bottom: 20px;">
+                            <div class="admin-panel-card" style="padding: 14px 16px; margin: 0;">
+                                <span class="kpi-label">Reported Fault &amp; Submitter</span>
+                                <strong id="dossier-problem-category" style="display: block; font-size: 15px; margin-top: 4px;">Hardware Problem</strong>
+                                <p id="dossier-problem-details" style="font-size: 13px; color: #524a48; margin-top: 6px; line-height: 1.5;"></p>
+                                <div style="margin-top: 10px; font-size: 12px; color: #7a7371;">
+                                    Affected Worker: <strong id="dossier-affected-worker">-</strong>
+                                </div>
+                            </div>
+                            <div class="admin-panel-card" style="padding: 14px 16px; margin: 0;">
+                                <span class="kpi-label">Hardware Equipment Details</span>
+                                <strong id="dossier-asset-serial" style="display: block; font-size: 15px; margin-top: 4px; font-family: monospace;">SLR-0000</strong>
+                                <div style="font-size: 13px; color: #524a48; margin-top: 6px;">
+                                    <span id="dossier-asset-type">Workstation</span> — <span id="dossier-asset-desc">Counter PC</span>
+                                </div>
+                                <div style="margin-top: 10px; font-size: 12px; color: #7a7371;">
+                                    Location: <strong id="dossier-asset-location">-</strong> | Current Condition: <strong id="dossier-asset-condition">-</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Uploaded Evidence & Fault Images -->
+                        <div class="admin-panel-card" id="dossier-attachments-section" style="padding: 14px 16px; margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span class="kpi-label">Uploaded Evidence &amp; Ticket Images</span>
+                                <span id="dossier-attachments-count" class="badge" style="background: #eee8e4; color: #524a48; font-size: 11px;">0 files</span>
+                            </div>
+                            <div id="dossier-attachments-container">
+                                <p style="font-size: 13px; color: #7a7371; margin: 0;">No attachments uploaded with this ticket.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Technical Inspections -->
+                    <div class="dossier-panel" id="dossier-panel-inspections">
+                        <!-- 6. Multi-Stage Inspections & Diagnostics Log -->
+                        <div class="custody-card" id="dossier-inspections-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <span class="kpi-label">Technical Inspections &amp; Diagnostic Logs</span>
+                                    <span id="dossier-inspections-count" class="badge" style="background: #eee8e4; color: #524a48; font-size: 11px; margin-left: 6px;">0</span>
+                                    <div style="font-size: 12px; color: #7a7371;">Permanent audit record of all physical and remote diagnostic checks.</div>
+                                </div>
+                                <button type="button" class="btn-action-primary btn-action-compact" id="dossier-add-inspection-btn">+ Log Inspection</button>
+                            </div>
+                            <div id="dossier-inspections-list" class="inspections-list-container">
+                                <div style="text-align: center; color: #7a7371; padding: 20px; background: #faf9f7; border-radius: 6px; border: 1px dashed #dcd7d2;">
+                                    No diagnostic inspections recorded yet.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Remote Sessions -->
+                    <div class="dossier-panel" id="dossier-panel-remote">
+                        <!-- 6B. Remote Support & Diagnostic Sessions (AnyDesk / TeamViewer) -->
+                        <div class="custody-card" id="dossier-remote-sessions-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <span class="kpi-label">Remote Support Sessions (AnyDesk / Remote Assistance)</span>
+                                    <span id="dossier-remote-sessions-count" class="badge" style="background: #e0f2fe; color: #0369a1; font-size: 11px; margin-left: 6px;">0</span>
+                                    <div style="font-size: 12px; color: #7a7371;">Log of remote desktop sessions, AnyDesk addresses, session durations, and outcomes.</div>
+                                </div>
+                                <button type="button" class="btn-action-primary btn-action-compact" id="dossier-new-remote-session-btn" style="background: #0284c7;">+ Remote Session</button>
+                            </div>
+                            <div id="dossier-remote-sessions-list">
+                                <div style="text-align: center; color: #7a7371; padding: 18px; background: #faf9f7; border-radius: 6px; border: 1px dashed #dcd7d2; font-size: 13px;">
+                                    No remote assistance sessions logged for this ticket.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Handover & Custody -->
+                    <div class="dossier-panel" id="dossier-panel-handover">
+                        <!-- 5. Equipment Handover & Chain of Custody -->
+                        <div class="custody-card" id="dossier-handover-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <span class="kpi-label">Equipment Handover &amp; Chain of Custody</span>
+                                    <div style="font-size: 12px; color: #7a7371;">Track physical movement between station office and Central Workshop.</div>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="button" class="btn-action-outline btn-action-compact" id="dossier-handover-dialog-btn">+ Manual Handover Entry</button>
+                                </div>
+                            </div>
+                            <div id="dossier-custody-content">
+                                <!-- Dynamic Handover Tracker / Empty State -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 5: Dependencies -->
+                    <div class="dossier-panel" id="dossier-panel-dependencies">
+                        <!-- 7. Repair Dependencies & External Work -->
+                        <div class="custody-card" id="dossier-dependencies-section">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                                <div>
+                                    <span class="kpi-label">Repair Dependencies (Parts &amp; External Vendors)</span>
+                                    <span id="dossier-dep-count" class="badge" style="background: #eee8e4; color: #524a48; font-size: 11px; margin-left: 6px;">0</span>
+                                    <div style="font-size: 12px; color: #7a7371;">Track procurement blockers, replacement components, and vendor service.</div>
+                                </div>
+                                <button type="button" class="btn-action-outline btn-action-compact" id="dossier-add-dep-btn">+ Add Dependency</button>
+                            </div>
+                            <div class="admin-table-container">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Description</th>
+                                            <th>Vendor / Requisition</th>
+                                            <th>Status</th>
+                                            <th>Logged Date</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dossier-deps-tbody">
+                                        <tr><td colspan="6" style="text-align: center; color: #7a7371; padding: 16px;">No repair dependencies recorded.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 6: Audit History -->
+                    <div class="dossier-panel" id="dossier-panel-audit">
+                        <!-- 8. Complete Lifecycle Audit History -->
+                        <div class="custody-card" id="dossier-timeline-section">
+                            <div style="margin-bottom: 12px;">
+                                <span class="kpi-label">Ticket Lifecycle Audit History</span>
+                                <div style="font-size: 12px; color: #7a7371;">Immutable record of all state transitions, dispatches, and notes.</div>
+                            </div>
+                            <div class="timeline-container" id="dossier-events-timeline" style="padding: 6px 0;">
+                                <!-- Events rendered here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 7: Condition History -->
+                    <div class="dossier-panel" id="dossier-panel-condition">
+                        <!-- 9. Asset Condition History -->
+                        <div class="custody-card" id="dossier-condition-section">
+                            <div style="margin-bottom: 12px;">
+                                <span class="kpi-label">Asset Condition Verification History</span>
+                            </div>
+                            <div class="admin-table-container">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Condition</th>
+                                            <th>Verification Method</th>
+                                            <th>Observations</th>
+                                            <th>Verified By</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dossier-condition-tbody">
+                                        <tr><td colspan="5" style="text-align: center; color: #7a7371; padding: 16px;">No condition records found.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="close-dossier-btn">Close Workspace</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- REQUEST HANDOVER DIALOG -->
+    <dialog class="app-dialog" id="request-handover-dialog" aria-labelledby="req-handover-title">
+        <div class="dialog-content" style="max-width: 540px;">
+            <div class="dialog-header">
+                <h2 id="req-handover-title">Request Equipment Handover to Workshop</h2>
+                <p class="dialog-sub">Notify department officer (AO/BO) to arrange physical transport of this device to the ICT workshop.</p>
+            </div>
+            <form id="request-handover-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="req-handover-ticket-id" value="">
+                    <div class="form-group">
+                        <label for="req-handover-reason">Reason for Handover *</label>
+                        <textarea id="req-handover-reason" class="form-control" rows="3" placeholder="e.g. Component level motherboard fault; oscilloscope diagnostics and soldering required." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="req-handover-dest">Destination Workshop *</label>
+                        <input type="text" id="req-handover-dest" class="form-control" value="GMR Office ICT Branch" required maxlength="150">
+                    </div>
+                    <div id="req-handover-modal-msg" class="dialog-message" style="display: none;"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="close-req-handover-btn">Cancel</button>
+                    <button type="submit" class="btn-action-primary" id="submit-req-handover-btn">Send Handover Request</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- CONFIRM DEVICE RECEIVED AT WORKSHOP DIALOG -->
+    <dialog class="app-dialog" id="confirm-received-dialog" aria-labelledby="confirm-rcv-title">
+        <div class="dialog-content" style="max-width: 540px;">
+            <div class="dialog-header">
+                <h2 id="confirm-rcv-title">Confirm Equipment Receipt at Workshop</h2>
+                <p class="dialog-sub">Acknowledge physical arrival and inspect condition before bench repair.</p>
+            </div>
+            <form id="confirm-received-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="confirm-rcv-ticket-id" value="">
+                    <div id="confirm-rcv-carrier-info" style="padding: 10px 14px; background: #f0f7ff; border: 1px solid #c8e1ff; border-radius: 6px; margin-bottom: 14px; font-size: 13px;">
+                        Loading dispatch details...
+                    </div>
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="confirm-rcv-name">Received By (Name) *</label>
+                            <input type="text" id="confirm-rcv-name" class="form-control" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-rcv-emp">Employee Number</label>
+                            <input type="text" id="confirm-rcv-emp" class="form-control" maxlength="50">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-rcv-notes">Condition on Arrival &amp; Notes</label>
+                        <textarea id="confirm-rcv-notes" class="form-control" rows="2" placeholder="e.g. Device arrived safely with power adapter, no casing cracks."></textarea>
+                    </div>
+                    <div id="confirm-rcv-modal-msg" class="dialog-message" style="display: none;"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="close-confirm-rcv-btn">Cancel</button>
+                    <button type="submit" class="btn-action-primary" id="submit-confirm-rcv-btn" style="background: #2e7d32;">Confirm Receipt</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- MARK READY TO COLLECT DIALOG -->
+    <dialog class="app-dialog" id="ready-to-collect-dialog" aria-labelledby="ready-collect-title">
+        <div class="dialog-content" style="max-width: 580px;">
+            <div class="dialog-header">
+                <h2 id="ready-collect-title">Mark Repaired &amp; Ready for Collection</h2>
+                <p class="dialog-sub">Record verified bench repair and notify department officer that equipment is ready for collection.</p>
+            </div>
+            <form id="ready-to-collect-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="ready-collect-ticket-id" value="">
+                    <div class="form-group">
+                        <label for="ready-collect-summary">Resolution &amp; Work Summary *</label>
+                        <textarea id="ready-collect-summary" class="form-control" rows="3" placeholder="Describe the component repair, parts replaced, and operational tests conducted." required></textarea>
+                    </div>
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="ready-collect-condition">Verified Asset Condition *</label>
+                            <select id="ready-collect-condition" class="form-control" required>
+                                <option value="working" selected>Working (Tested operational)</option>
+                                <option value="degraded">Degraded (Partial function)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ready-collect-method">Verification Method</label>
+                            <input type="text" id="ready-collect-method" class="form-control" value="Physical bench diagnostic &amp; burn-in test" maxlength="150">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ready-collect-observations">Technical Observations &amp; Advice</label>
+                        <input type="text" id="ready-collect-observations" class="form-control" placeholder="e.g. Advised clean dust filter every 3 months; power cord replaced." maxlength="255">
+                    </div>
+                    <div id="ready-collect-modal-msg" class="dialog-message" style="display: none;"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="close-ready-collect-btn">Cancel</button>
+                    <button type="submit" class="btn-action-primary" id="submit-ready-collect-btn" style="background: var(--slr-maroon);">Mark Ready &amp; Notify AO/BO</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- REMOTE ASSISTANCE SESSION DIALOG -->
+    <dialog class="app-dialog" id="remote-session-dialog" aria-labelledby="remote-session-title">
+        <div class="dialog-content" style="max-width: 520px;">
+            <div class="dialog-header">
+                <h2 id="remote-session-title">Start remote session</h2>
+                <p class="dialog-sub">Connect remotely via AnyDesk, TeamViewer, or RDP to diagnose and fix software or network issues directly on the station workstation without physical device handover.</p>
+            </div>
+            <form id="remote-session-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="remote-session-ticket-id" value="">
+                    <div class="form-group">
+                        <label for="remote-tool-name">Remote Access Tool *</label>
+                        <select id="remote-tool-name" class="form-control" required>
+                            <option value="AnyDesk" selected>AnyDesk</option>
+                            <option value="TeamViewer">TeamViewer</option>
+                            <option value="Windows Remote Desktop">Windows Remote Desktop (RDP)</option>
+                            <option value="UltraViewer">UltraViewer</option>
+                            <option value="Other">Other Remote Tool</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="remote-session-code">Remote Address / AnyDesk ID <span class="small-muted" style="font-weight: 400;">(Optional - for audit log)</span></label>
+                        <input type="text" id="remote-session-code" class="form-control" placeholder="e.g. 9-digit AnyDesk ID: 994 214 001 (optional)" maxlength="100">
+                        <small class="small-muted">Enter the remote address provided by the branch officer (AO/BO) or user. This is recorded in the ticket history — launch AnyDesk or your remote software on your PC to connect.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="remote-session-notes">Diagnostic Scope / Workstation Notes</label>
+                        <textarea id="remote-session-notes" class="form-control" rows="2" placeholder="e.g. Inspecting ticketing printer driver spooler and railway network proxy config." maxlength="500"></textarea>
+                    </div>
+                    <div id="remote-session-modal-msg" class="dialog-message" style="display: none;"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="close-remote-session-btn">Cancel</button>
+                    <button type="submit" class="btn-action-primary" id="submit-remote-session-btn" style="background: #0284c7;">Start Remote Session</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- CONCLUDE REMOTE SESSION DIALOG -->
+    <dialog class="app-dialog" id="end-remote-dialog" aria-labelledby="end-remote-title">
+        <div class="dialog-content" style="max-width: 540px;">
+            <div class="dialog-header">
+                <h2 id="end-remote-title">End remote session</h2>
+                <p class="dialog-sub">Record session findings, connection duration, and resolution outcome.</p>
+            </div>
+            <form id="end-remote-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="end-remote-session-id" value="">
+                    <div class="form-group">
+                        <label for="end-remote-outcome">Remote Session Outcome *</label>
+                        <select id="end-remote-outcome" class="form-control" required>
+                            <option value="resolved" selected>Issue Resolved Remotely (Fixed)</option>
+                            <option value="partial">Partially Resolved (Follow-up Required)</option>
+                            <option value="escalated">Escalated (Requires On-Site Visit / Workshop Repair)</option>
+                            <option value="failed">Unresolved / Remote Connection Failed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-remote-notes">Technical Actions &amp; Diagnosis Notes *</label>
+                        <textarea id="end-remote-notes" class="form-control" rows="3" placeholder="Describe settings altered, drivers updated, cache cleared, or remaining fault symptoms..." required></textarea>
+                    </div>
+                    <div class="form-group" id="remote-mark-fixed-wrap" style="padding: 10px 12px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; margin: 0; color: #166534;">
+                            <input type="checkbox" id="remote-mark-fixed-check" checked>
+                            <span>Mark ticket as Fixed and submit for Department Officer acceptance</span>
+                        </label>
+                    </div>
+                    <div id="end-remote-modal-msg" class="dialog-message" style="display: none;"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="close-end-remote-btn">Cancel</button>
+                    <button type="submit" class="btn-action-primary" id="submit-end-remote-btn" style="background: #2e7d32;">Save &amp; Conclude Session</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 2. EQUIPMENT HANDOVER DIALOG -->
+    <dialog class="app-dialog" id="handover-dialog" aria-labelledby="handover-dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="handover-dialog-title">Record Equipment Handover</h2>
+                <p class="dialog-sub">Record physical custody transfer of equipment to or from the technician workshop.</p>
+            </div>
+
+            <form id="handover-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="handover-ticket-id" value="">
+
+                    <div class="form-group">
+                        <label for="handover-type">Handover Direction *</label>
+                        <select id="handover-type" class="form-control" required>
+                            <option value="inward">Inward Handover (Technician receives device from station staff)</option>
+                            <option value="outward">Outward Handover (Technician returns repaired device to staff)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="handover-by-name">Handed Over By (Name) *</label>
+                            <input type="text" id="handover-by-name" class="form-control" placeholder="Full name of staff releasing device" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="handover-by-emp">Staff Employee No.</label>
+                            <input type="text" id="handover-by-emp" class="form-control" placeholder="e.g. SLR-1042" maxlength="50">
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="handover-rec-name">Received By (Name) *</label>
+                            <input type="text" id="handover-rec-name" class="form-control" placeholder="Full name of staff accepting device" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="handover-rec-emp">Recipient Employee No.</label>
+                            <input type="text" id="handover-rec-emp" class="form-control" placeholder="e.g. TECH-08" maxlength="50">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="handover-condition">Physical Device Condition *</label>
+                        <input type="text" id="handover-condition" class="form-control" placeholder="e.g. Intact casing, minor scuffs, power cord included" required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="handover-notes">Custody Transfer Notes</label>
+                        <textarea id="handover-notes" class="form-control" rows="2" placeholder="Specific notes, accessories retained, or transfer location..."></textarea>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer;">
+                            <input type="checkbox" id="handover-recipient-ack" checked>
+                            <span>Recipient has verified serial number and physically acknowledged handover.</span>
+                        </label>
+                    </div>
+
+                    <p class="form-message" id="handover-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-handover-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="submit-handover-btn">Record Handover</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 3. REPAIR DEPENDENCY DIALOG -->
+    <dialog class="app-dialog" id="dependency-dialog" aria-labelledby="dep-dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="dep-dialog-title">Log Repair Dependency</h2>
+                <p class="dialog-sub">Document parts orders or external vendor servicing blocking repair progress.</p>
+            </div>
+
+            <form id="dependency-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="dependency-ticket-id" value="">
+                    <input type="hidden" id="dependency-id" value="">
+
+                    <div class="form-group">
+                        <label for="dependency-type">Dependency Category *</label>
+                        <select id="dependency-type" class="form-control" required>
+                            <option value="parts">Hardware Replacement Parts</option>
+                            <option value="external vendor">External Vendor Servicing</option>
+                            <option value="other">Other Operational Dependency</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dependency-description">Item Description / Technical Requirements *</label>
+                        <textarea id="dependency-description" class="form-control" rows="3" placeholder="Specify part model, specifications, or external vendor repair scope..." required></textarea>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="dependency-vendor">Vendor / Supplier / Stores</label>
+                            <input type="text" id="dependency-vendor" class="form-control" placeholder="e.g. Central Railway Stores / HP Lanka" maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label for="dependency-ref">Order / Requisition No.</label>
+                            <input type="text" id="dependency-ref" class="form-control" placeholder="e.g. REQ-2026-99" maxlength="100">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dependency-status">Current Status *</label>
+                        <select id="dependency-status" class="form-control" required>
+                            <option value="open">Open (Requisition Pending)</option>
+                            <option value="in_progress">In Progress (Part Ordered / At Vendor)</option>
+                            <option value="resolved">Resolved (Part Received / Returned)</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <p class="form-message" id="dependency-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-dependency-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="submit-dependency-btn">Save Dependency</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 4. REASSIGNMENT REQUEST DIALOG -->
+    <dialog class="app-dialog" id="reassign-dialog" aria-labelledby="technician-reassign-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="technician-reassign-title">Request Ticket Reassignment</h2>
+                <p class="dialog-sub">Submit a formal request to Administration to transfer this ticket to another technician.</p>
+            </div>
+
+            <form id="technician-reassign-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="technician-reassign-ticket-id" value="">
+
+                    <div class="form-group">
+                        <label for="technician-reassign-reason">Substantive Reason for Reassignment *</label>
+                        <textarea id="technician-reassign-reason" class="form-control" rows="3" placeholder="Explain technical limitations, parts unavailability, or geographic transfer need..." required minlength="10"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technician-reassign-proposed">Proposed Replacement Technician (Optional)</label>
+                        <select id="technician-reassign-proposed" class="form-control">
+                            <option value="">-- Let Administration Choose --</option>
+                        </select>
+                    </div>
+
+                    <p class="form-message" id="technician-reassign-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-tech-reassign-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="submit-tech-reassign-btn">Submit Request</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 5. MARK TICKET AS FIXED DIALOG -->
+    <dialog class="app-dialog" id="resolve-ticket-dialog" aria-labelledby="resolve-dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="resolve-dialog-title">Mark Ticket as Fixed</h2>
+                <p class="dialog-sub">Record the work completed. The receiving department officer (AO/BO) will review and confirm the fix before the ticket is officially closed.</p>
+            </div>
+
+            <form id="resolve-ticket-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="resolve-ticket-id" value="">
+
+                    <div class="form-group">
+                        <label for="resolve-outcome">Repair Outcome *</label>
+                        <select id="resolve-outcome" class="form-control" required>
+                            <option value="successful" selected>Successful Repair (Fault Fixed &amp; Verified)</option>
+                            <option value="unrepairable">Unrepairable (Requires Asset Replacement / Write-off)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resolve-summary">Resolution Summary (Work Completed) *</label>
+                        <textarea id="resolve-summary" class="form-control" rows="3" placeholder="Detail component repairs, replacements, software reconfiguration, or diagnostic test results..." required minlength="10"></textarea>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="resolve-condition">Verified Asset Condition *</label>
+                            <select id="resolve-condition" class="form-control" required>
+                                <option value="working" selected>Working (Fully Operational)</option>
+                                <option value="faulty">Faulty (Partially Operational)</option>
+                                <option value="unrepairable">Unrepairable</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="resolve-method">Verification Method *</label>
+                            <input type="text" id="resolve-method" class="form-control" value="Physical diagnostic &amp; operational testing" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resolve-observations">Maintenance Observations / Advice for Station Staff</label>
+                        <input type="text" id="resolve-observations" class="form-control" placeholder="e.g. Advised clean dust filter; operating temperature nominal.">
+                    </div>
+
+                    <div style="padding: 10px 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; font-size: 12px; color: #92400e; margin-top: 10px;">
+                        ℹ️ <strong>Officer Sign-off Required:</strong> This ticket will transition to <strong>Awaiting Acceptance</strong>. The department officer will review your work and approve closure.
+                    </div>
+
+                    <p class="form-message" id="resolve-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-resolve-btn">Cancel</button>
+                    <button type="submit" class="primary-button btn-success" id="submit-resolve-btn">Mark as Fixed</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 5B. RECORD EQUIPMENT INSPECTION DIALOG -->
+    <dialog class="app-dialog" id="inspection-dialog" aria-labelledby="inspection-dialog-title">
+        <div class="dialog-content" style="max-width: 600px;">
+            <div class="dialog-header">
+                <h2 id="inspection-dialog-title">Record Equipment Inspection</h2>
+                <p class="dialog-sub">Log an on-site or workshop inspection with observed conditions and diagnostic findings.</p>
+            </div>
+
+            <form id="inspection-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="inspection-ticket-id" value="">
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="inspection-type">Inspection Type *</label>
+                            <select id="inspection-type" class="form-control" required>
+                                <option value="on_site">On-Site Visit (Station / Branch / Office)</option>
+                                <option value="workshop">Workshop Diagnostic (ICT Bench / Lab)</option>
+                                <option value="remote">Remote Diagnostic (Network / Remote Access)</option>
+                                <option value="follow_up">Follow-Up / Re-Inspection</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inspection-observed-condition">Observed Condition *</label>
+                            <select id="inspection-observed-condition" class="form-control" required>
+                                <option value="faulty" selected>Faulty (Malfunctioning / Inoperative)</option>
+                                <option value="degraded">Degraded (Partial function / Erratic)</option>
+                                <option value="critical">Critical (Severe hazard / Blown component)</option>
+                                <option value="working">Working (Operating within specifications)</option>
+                                <option value="unrepairable">Unrepairable (Unserviceable / Scrap)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="inspection-location">Facility / Location Visited</label>
+                            <input type="text" id="inspection-location" class="form-control" placeholder="e.g. Colombo Fort Operating Room, Ticket Counter 4" maxlength="150">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inspection-time">Inspection Date &amp; Time *</label>
+                            <input type="datetime-local" id="inspection-time" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspection-findings">Technical Findings &amp; Observations *</label>
+                        <textarea id="inspection-findings" class="form-control" rows="3" placeholder="Detailed diagnostic observations, hardware symptoms, component inspection results..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspection-comments">Remarks / Recommendations <span class="optional-label">(optional)</span></label>
+                        <textarea id="inspection-comments" class="form-control" rows="2" placeholder="Next planned steps, required tools, advice to operating staff..."></textarea>
+                    </div>
+
+                    <p class="form-message" id="inspection-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-inspection-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="save-inspection-btn">Save Inspection Record</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 5C. ADD INSPECTION NOTE / COMMENT DIALOG -->
+    <dialog class="app-dialog" id="inspection-comment-dialog" aria-labelledby="inspection-comment-dialog-title">
+        <div class="dialog-content" style="max-width: 520px;">
+            <div class="dialog-header">
+                <h2 id="inspection-comment-dialog-title">Add Inspection Note</h2>
+                <p class="dialog-sub" id="inspection-comment-subtitle">Append an immutable follow-up comment or observation note.</p>
+            </div>
+
+            <form id="inspection-comment-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="comment-inspection-id" value="">
+                    <input type="hidden" id="comment-inspection-ticket-id" value="">
+
+                    <div class="form-group">
+                        <label for="inspection-comment-text">Follow-Up Note / Technical Comment *</label>
+                        <textarea id="inspection-comment-text" class="form-control" rows="4" placeholder="Enter findings update, lab test result, or post-inspection remark..." required></textarea>
+                        <p class="small-muted" style="margin-top: 6px;">This comment will be immutably recorded into the ticket lifecycle history and visible across administrative and department audit views.</p>
+                    </div>
+
+                    <p class="form-message" id="inspection-comment-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-inspection-comment-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="save-inspection-comment-btn">Add Note</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 6. MAINTENANCE VISIT EXECUTION CONSOLE DIALOG -->
+    <dialog class="app-dialog modal-dialog-lg" id="maintenance-console-dialog" aria-labelledby="maint-console-title">
+        <div class="dialog-content">
+            <div class="dialog-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                        <span class="badge" id="maint-console-status">Scheduled</span>
+                        <h2 id="maint-console-title" style="margin: 0; font-size: 18px;">Maintenance Visit #0</h2>
+                    </div>
+                    <p class="dialog-sub" id="maint-console-facility">Inspection rounds at Railway Facility.</p>
+                </div>
+                <button type="button" class="btn-inspect-close" id="close-maint-top-btn" aria-label="Close dialog">&times;</button>
+            </div>
+
+            <!-- Sticky Visit Controls Bar -->
+            <div style="padding: 12px 24px; background: #faf9f7; border-bottom: 1px solid #eee8e4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" class="btn-action-primary btn-action-compact" id="maint-start-btn" style="background: #2e7d32;">
+                        Start Field Visit
+                    </button>
+                    <button type="button" class="btn-action-primary btn-action-compact" id="maint-open-log-job-btn">
+                        + Log Service Job (Per Asset)
+                    </button>
+                </div>
+                <div>
+                    <button type="button" class="btn-action-outline btn-action-compact" id="maint-complete-btn" style="color: #2e7d32; border-color: #2e7d32;">
+                        Conclude &amp; Complete Visit
+                    </button>
+                </div>
+            </div>
+
+            <div class="dialog-body" style="padding: 20px 24px;">
+                <!-- Visit Info Block -->
+                <div class="form-grid-2col" style="margin-bottom: 16px;">
+                    <div class="admin-panel-card" style="padding: 12px 16px; margin: 0;">
+                        <span class="kpi-label">Facility Details</span>
+                        <strong id="maint-facility-name" style="display: block; font-size: 15px; margin-top: 4px;">Station ICT Room</strong>
+                        <div style="font-size: 12px; color: #7a7371; margin-top: 4px;">
+                            Visit Date: <strong id="maint-visit-date">-</strong> | Scheduled By: <span id="maint-scheduled-by">-</span>
+                        </div>
+                    </div>
+                    <div class="admin-panel-card" style="padding: 12px 16px; margin: 0;">
+                        <span class="kpi-label">Field Attendees</span>
+                        <div id="maint-attendees-chips" style="margin-top: 6px; font-size: 13px; color: #333;">-</div>
+                    </div>
+                </div>
+
+                <!-- Log Service Job Form (Collapsible/Toggle) -->
+                <div class="admin-panel-card" id="service-job-composer" style="display: none; margin-bottom: 20px;">
+                    <div class="admin-panel-header" style="border-bottom: 1px solid #f0eae6;">
+                        <div class="header-titles">
+                            <h3>Record Preventive Service Job</h3>
+                            <span class="header-sub">Rule: One service job belongs to exactly one inspected asset.</span>
+                        </div>
+                        <button type="button" class="btn-action-outline btn-action-compact" id="cancel-service-job-btn" title="Close this service job form">✕ Close Form</button>
+                    </div>
+
+                    <form id="service-job-form">
+                        <div class="form-grid-2col">
+                            <div class="form-group">
+                                <label for="job-asset-serial">Asset Serial Number *</label>
+                                <div style="display: flex; gap: 8px;">
+                                    <input type="text" id="job-asset-serial" class="form-control" placeholder="Enter serial or scan QR" autocomplete="off" required>
+                                    <button type="button" class="btn-action-outline btn-action-compact" id="job-scan-qr-btn" title="Scan QR Code with Camera" style="display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+                                        <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" aria-hidden="true">
+                                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1zM11 11h2v2h-2v-2zm4 0h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 0h2v2h-2v-2z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span>Scan QR</span>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="job-asset-id" value="">
+                                <small id="job-asset-feedback" style="display: block; margin-top: 4px; font-size: 12px; color: #7a7371; min-height: 18px;"></small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="job-verified-condition">Verified Asset Condition *</label>
+                                <select id="job-verified-condition" class="form-control" required>
+                                    <option value="working">Working</option>
+                                    <option value="faulty">Faulty (On-site repair failed or issue noted)</option>
+                                    <option value="unrepairable">Unrepairable</option>
+                                </select>
+                                <small style="display: block; margin-top: 4px; font-size: 12px; color: #7a7371;">Condition update records verified hardware health.</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Service Operations Performed * <small style="font-weight: normal; color: #7a7371; text-transform: none;">(Select all applicable)</small></label>
+                            <div id="job-service-types-checklist" class="dialog-checkbox-list" style="max-height: 150px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px; padding: 8px;">
+                                <!-- Checkboxes populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="job-comments">Technical Observations &amp; Maintenance Actions</label>
+                            <textarea id="job-comments" class="form-control" rows="2" placeholder="e.g. Cleared thermal paste, blew dust out of chassis, tested UPS backup batteries..."></textarea>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 14px; border-top: 1px solid #eee8e4; flex-wrap: wrap; gap: 10px;">
+                            <span class="service-job-rule-hint">
+                                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14" style="color: var(--slr-ochre);" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                </svg>
+                                <span>One service job belongs to exactly one inspected asset.</span>
+                            </span>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <button type="button" class="secondary-button compact-button" id="cancel-service-job-btn-bottom">Cancel</button>
+                                <button type="submit" class="primary-button" id="save-service-job-btn">Save Service Job</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Executed Service Jobs Table -->
+                <div class="admin-panel-card" style="margin: 0;">
+                    <div class="admin-panel-header">
+                        <div class="header-titles">
+                            <h3>Inspected Equipment Jobs (<span id="maint-jobs-count">0</span>)</h3>
+                            <span class="header-sub">Equipment units inspected during this maintenance visit.</span>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-container">
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Job Number</th>
+                                    <th>Asset Serial &amp; Type</th>
+                                    <th>Service Types</th>
+                                    <th>Condition</th>
+                                    <th>Observations</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="maint-jobs-tbody">
+                                <tr><td colspan="6" style="text-align: center; color: #7a7371; padding: 20px;">No service jobs logged yet for this visit.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="close-maint-btn">Close Console</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 7. CREATE FOLLOW-UP TICKET MODAL (Linked to Service Job) -->
+    <dialog class="app-dialog" id="follow-up-ticket-dialog" aria-labelledby="follow-up-dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="follow-up-dialog-title">New follow-up ticket</h2>
+                <p class="dialog-sub">Create an official support ticket linked to this preventive service job for workshop repair.</p>
+            </div>
+
+            <form id="follow-up-ticket-form" method="dialog">
+                <div class="dialog-body">
+                    <input type="hidden" id="follow-up-job-id" value="">
+
+                    <div class="form-group">
+                        <label for="follow-up-worker-name">Affected Worker / Custodian *</label>
+                        <input type="text" id="follow-up-worker-name" class="form-control" value="Station Maintenance Staff" required maxlength="150">
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="follow-up-severity">Urgency / Severity *</label>
+                            <select id="follow-up-severity" class="form-control" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="follow-up-worker-emp">Worker Emp No.</label>
+                            <input type="text" id="follow-up-worker-emp" class="form-control" placeholder="Optional" maxlength="50">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="follow-up-contact">Contact Number</label>
+                        <input type="tel" id="follow-up-contact" class="form-control" placeholder="e.g. 071-2345678 or Ext. 102" maxlength="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="follow-up-details">Defect Observations &amp; Problem Details *</label>
+                        <textarea id="follow-up-details" class="form-control" rows="3" placeholder="Describe the unresolved defect identified during inspection requiring workshop intervention..." required minlength="10"></textarea>
+                    </div>
+
+                    <p class="form-message" id="follow-up-modal-message" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-follow-up-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="submit-follow-up-btn">Create Follow-up Ticket</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- 8. CAMERA QR/BARCODE SCANNER DIALOG -->
+    <dialog class="app-dialog" id="scanner-dialog" aria-labelledby="scanner-dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2 id="scanner-dialog-title">Live Hardware Scanner</h2>
+                <p class="dialog-sub">Point your camera at the asset serial barcode or QR label.</p>
+            </div>
+
+            <div class="dialog-body">
+                <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                    <video id="scanner-video" playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+                    <!-- Visual Reticle Frame -->
+                    <div style="position: absolute; width: 65%; height: 50%; border: 2px dashed rgba(251, 186, 110, 0.8); border-radius: 6px; pointer-events: none;"></div>
+                </div>
+                <p class="form-message" id="scanner-status-message" role="status" aria-live="polite" style="margin-top: 12px; text-align: center; color: #7a7371;">Initializing camera detector…</p>
+            </div>
+
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="close-scanner-btn">Cancel Scanner</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- 9. ON-SITE HARDWARE ASSET REGISTRATION DIALOG -->
+    <dialog class="app-dialog" id="technician-register-asset-dialog" aria-labelledby="tech-reg-asset-title">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h2 id="tech-reg-asset-title">Register Hardware Equipment</h2>
+                        <p class="dialog-sub">Commission an unregistered hardware asset on-site into the railway master registry.</p>
+                    </div>
+                    <button type="button" class="btn-inspect-close" id="close-tech-reg-top-btn" aria-label="Close dialog">&times;</button>
+                </div>
+            </div>
+
+            <form id="technician-register-asset-form">
+                <div class="dialog-body">
+                    <p class="form-message" id="tech-reg-asset-modal-msg" role="status" aria-live="polite" style="display: none; margin: 0;"></p>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="tech-reg-asset-serial">Hardware Serial Number *</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="tech-reg-asset-serial" class="form-control" placeholder="e.g. SLR-PC-0042 or tag ID" required autocomplete="off">
+                                <button type="button" class="btn-action-outline btn-action-compact" id="tech-reg-scan-btn" title="Scan with Camera" style="display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;">
+                                    <svg viewBox="0 0 20 20" fill="currentColor" width="13" height="13" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1zM11 11h2v2h-2v-2zm4 0h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 0h2v2h-2v-2z" clip-rule="evenodd" />
+                                    </svg>
+                                    <span>Scan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tech-reg-asset-type">Asset Type Category *</label>
+                            <select id="tech-reg-asset-type" class="form-control" data-asset-type-picker="true" required>
+                                <option value="">-- Select Asset Category --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="tech-reg-asset-facility">Operating Facility / Unit *</label>
+                            <select id="tech-reg-asset-facility" class="form-control" required>
+                                <option value="">-- Select Railway Facility --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tech-reg-asset-condition">Physical Hardware Condition *</label>
+                            <select id="tech-reg-asset-condition" class="form-control" required>
+                                <option value="working" selected>Working</option>
+                                <option value="faulty">Faulty (Needs repair/attention)</option>
+                                <option value="unrepairable">Unrepairable</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2col">
+                        <div class="form-group">
+                            <label for="tech-reg-asset-make">Manufacturer / Make</label>
+                            <input type="text" id="tech-reg-asset-make" class="form-control" placeholder="e.g. HP, Dell, Cisco, Epson">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tech-reg-asset-model">Model Name / Number</label>
+                            <input type="text" id="tech-reg-asset-model" class="form-control" placeholder="e.g. ProDesk 400 G6, Catalyst 2960">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tech-reg-asset-desc">Technical Observations / Section Details</label>
+                        <textarea id="tech-reg-asset-desc" class="form-control" rows="2" placeholder="e.g. Ticket Counter 2 PC, Operating room switch, UPS battery bank..."></textarea>
+                    </div>
+                </div>
+
+                <div class="dialog-actions">
+                    <button type="button" class="secondary-button" id="cancel-tech-reg-asset-btn">Cancel</button>
+                    <button type="submit" class="primary-button" id="submit-tech-reg-asset-btn">Register &amp; Select Asset</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Official Printable Ticket Summary Document -->
+    <section id="ticket-print-sheet" class="ticket-print-sheet" aria-hidden="true">
+        <div class="ticket-print-document">
+            <header class="ticket-print-header">
+                <div class="ticket-print-logo-row">
+                    <img src="img/slr_logo_transparent.png" alt="Sri Lanka Railways Crest" class="ticket-print-logo" width="44" height="44">
+                    <div class="ticket-print-agency-block">
+                        <div class="ticket-print-agency-name">Sri Lanka Railways</div>
+                        <div class="ticket-print-doc-title">Support Ticket Summary</div>
+                    </div>
+                    <div class="ticket-print-meta-badge">
+                        <span class="ticket-print-ref-label">Ticket Ref</span>
+                        <strong class="ticket-print-ref-number" id="print-ticket-number">—</strong>
+                    </div>
+                </div>
+                <div class="ticket-print-header-bar">
+                    <span><strong>Printed:</strong> <span id="print-ticket-generated-date">—</span></span>
+                </div>
+            </header>
+
+            <div class="ticket-print-grid-2col">
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">1. Incident &amp; Ticket Record</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Current Status:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-status">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Priority:</span>
+                            <span class="ticket-print-value" id="print-ticket-priority">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Lodged Date:</span>
+                            <span class="ticket-print-value" id="print-ticket-submitted">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Assigned Date:</span>
+                            <span class="ticket-print-value" id="print-ticket-assigned">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">2. Department &amp; Staff Origin</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Department / Unit:</span>
+                            <span class="ticket-print-value" id="print-ticket-department">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Affected Staff:</span>
+                            <span class="ticket-print-value" id="print-ticket-worker">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Contact Number:</span>
+                            <span class="ticket-print-value" id="print-ticket-contact">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Submitted By:</span>
+                            <span class="ticket-print-value" id="print-ticket-submitter">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">3. Equipment / Asset Details</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Asset:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-asset">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Serial Number:</span>
+                            <span class="ticket-print-value" id="print-ticket-serial" style="font-family: monospace;">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Category / Type:</span>
+                            <span class="ticket-print-value" id="print-ticket-type">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Model / Specs:</span>
+                            <span class="ticket-print-value" id="print-ticket-model">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">4. Assigned Technical Support</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Technician:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-technician">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Technician Phone:</span>
+                            <span class="ticket-print-value" id="print-ticket-technician-contact">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Service Desk:</span>
+                            <span class="ticket-print-value">SLR Central ICT Support Desk</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Handling Mode:</span>
+                            <span class="ticket-print-value" id="print-ticket-handling">Field / Workshop Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-print-card ticket-print-card-wide" style="margin-top: 8px;">
+                <h3 class="ticket-print-card-title">5. Reported Fault &amp; Issue Description</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-row" style="margin-bottom: 5px;">
+                        <span class="ticket-print-label" style="width: 120px;">Reported Issue:</span>
+                        <span class="ticket-print-value"><strong id="print-ticket-reason">—</strong></span>
+                    </div>
+                    <div>
+                        <span class="ticket-print-label" style="display: block; margin-bottom: 3px;">Problem Details &amp; Operational Impact:</span>
+                        <div class="ticket-print-text-box" id="print-ticket-description">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 (Full Width): Equipment Transport & Workshop Handover Details (displayed when ticket has handover/transit) -->
+            <div class="ticket-print-card ticket-print-card-wide" id="print-ticket-handover-card" style="margin-top: 8px; display: none;">
+                <h3 class="ticket-print-card-title">6. Equipment Transport &amp; Workshop Handover</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-grid-2col" style="gap: 12px; margin-bottom: 0;">
+                        <div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Destination Workshop:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-destination">SLR Central ICT Workshop, GMR Office ICT Branch</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Carrier / Transporter:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-carrier">—</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Carrier Contact Phone:</span>
+                                <span class="ticket-print-value" id="print-ticket-carrier-contact">—</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Dispatched Date &amp; Time:</span>
+                                <span class="ticket-print-value" id="print-ticket-dispatched-date">—</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Custody / Workshop Status:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-workshop-status">—</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Workshop Received By:</span>
+                                <span class="ticket-print-value" id="print-ticket-received-by">Pending physical arrival</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Arrival Confirmed Date:</span>
+                                <span class="ticket-print-value" id="print-ticket-received-date">—</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Transport Notes / Package:</span>
+                                <span class="ticket-print-value" id="print-ticket-transport-notes">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-print-card ticket-print-card-wide" id="print-ticket-resolution-card" style="margin-top: 8px;">
+                <h3 class="ticket-print-card-title" id="print-ticket-resolution-title">7. Technical Resolution &amp; Actions Taken</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-row" style="margin-bottom: 5px;">
+                        <span class="ticket-print-label" style="width: 120px;">Resolution Status:</span>
+                        <span class="ticket-print-value" id="print-ticket-resolution-status">Pending technician resolution</span>
+                    </div>
+                    <div>
+                        <span class="ticket-print-label" style="display: block; margin-bottom: 3px;">Resolution Notes:</span>
+                        <div class="ticket-print-text-box" id="print-ticket-resolution-notes">No resolution recorded yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ticket-print-signatures">
+                <div class="ticket-print-sign-box">
+                    <div class="ticket-print-sign-role">1. Department / Requesting Officer</div>
+                    <div class="ticket-print-sign-line"></div>
+                    <div class="ticket-print-sign-meta">
+                        <div><strong>Name:</strong> <span id="print-ticket-sign-worker">—</span></div>
+                        <div><strong>Date:</strong> ________________________</div>
+                    </div>
+                </div>
+
+                <div class="ticket-print-sign-box">
+                    <div class="ticket-print-sign-role">2. ICT Technical Officer</div>
+                    <div class="ticket-print-sign-line"></div>
+                    <div class="ticket-print-sign-meta">
+                        <div><strong>Name:</strong> <span id="print-ticket-sign-tech">—</span></div>
+                        <div><strong>Date:</strong> ________________________</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="ticket-print-footer">
+                <div class="ticket-print-footer-brand">Sri Lanka Railways — Support Ticket Summary</div>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Core Scripts -->
+    <script src="js/core/api.js?v=34"></script>
+    <script src="js/core/ui.js?v=34"></script>
+    <script src="js/core/format.js?v=34"></script>
+    <script src="js/core/ticket-detail.js?v=34"></script>
+    <script src="js/core/auth.js?v=34"></script>
+    <script src="js/core/layout.js?v=35"></script>
+    <script src="js/core/camera-capture.js?v=1"></script>
+    <script src="js/core/notifications.js?v=41"></script>
+    <script src="js/widgets/scanner.js?v=34"></script>
+    <script src="js/pages/technician-dashboard.js?v=35"></script>
+</body>
+
+</html>

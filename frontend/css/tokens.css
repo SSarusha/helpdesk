@@ -1,0 +1,162 @@
+/**
+ * Sri Lanka Railways ICT Support & Maintenance System
+ * Design System Tokens (Phase 1 Specification)
+ *
+ * Authoritative tokens defining the SLR Livery palette, 9-step neutrals,
+ * semantic color system, strict integer type scale, radii, 4px spacing,
+ * elevation shadows, named z-index layers, and control dimensions.
+ */
+
+:root {
+    /* -------------------------------------------------------------------------
+       1. Primary Brand Livery Palette (SLR Rolling Stock Heritage)
+       ------------------------------------------------------------------------- */
+    --slr-maroon-dark: #772221;  /* Deep Maroon / Dark Burgundy (headings, dark surfaces, hover) */
+    --slr-maroon:      #982c2b;  /* Classic SLR Maroon (primary action buttons, active borders) */
+    --slr-ochre:       #db7d39;  /* Warm Railway Ochre (accent rules, focus rings, highlights) */
+    --slr-amber:       #fbba6e;  /* Pale Amber (subtitles on dark panels, badge borders) */
+    --slr-slate:       #9d9d9d;  /* Slate Gray (muted metadata, placeholders) */
+    --slr-platinum:    #bfbdbc;  /* Light Platinum Gray (input borders, card outlines) */
+    --slr-bg:          #f2f0ed;  /* Warm Platinum Canvas (page backdrop) */
+    --slr-surface:     #ffffff;  /* Pure White Surface (cards, panels, modal dialogs) */
+    --surface-white:   #ffffff;  /* Alias for pure white surface */
+    --slr-text:        #2b2524;  /* Deep Charcoal Text (high-contrast primary text) */
+    --slr-text-muted:  #706b67;  /* Muted Charcoal Text (secondary text, labels) */
+    --slr-border:      #dfdbd6;  /* Standard Neutral Border */
+    --slr-border-soft: #eeebe7;  /* Subtle Divider Border */
+    --slr-surface-subtle: #f8f6f4; /* Subtle Elevated Panel Background */
+
+    /* -------------------------------------------------------------------------
+       2. 9-Step Neutral Gray Scale
+       ------------------------------------------------------------------------- */
+    --color-gray-50:   #fbfaf9;
+    --color-gray-100:  #f2f0ed;  /* Same as --slr-bg */
+    --color-gray-200:  #eeebe7;  /* Same as --slr-border-soft */
+    --color-gray-300:  #dfdbd6;  /* Same as --slr-border */
+    --color-gray-400:  #bfbdbc;  /* Same as --slr-platinum */
+    --color-gray-500:  #9d9d9d;  /* Same as --slr-slate */
+    --color-gray-600:  #706b67;  /* Same as --slr-text-muted */
+    --color-gray-700:  #4a4441;
+    --color-gray-800:  #2b2524;  /* Same as --slr-text */
+    --color-gray-900:  #1a1514;  /* Off-black */
+
+    /* -------------------------------------------------------------------------
+       3. Semantic Color Sets (Background, Border, Text)
+       ------------------------------------------------------------------------- */
+    /* Success (Active, Resolved, Operational) */
+    --color-success-bg:     #e8f5e9;
+    --color-success-border: #c8e6c9;
+    --color-success-text:   #2e7d32;
+    --color-success:        #2e7d32;
+
+    /* Warning (Under Inspection, In Transit, Acknowledged) */
+    --color-warning-bg:     #fff8e1;
+    --color-warning-border: #ffe082;
+    --color-warning-text:   #b78103;
+    --color-warning:        #b78103;
+
+    /* Danger / Critical (Faulty, Beyond Repair, Rejected, Emergency) */
+    --color-danger-bg:      #ffebee;
+    --color-danger-border:  #ffcdd2;
+    --color-danger-text:    #c62828;
+    --color-danger:         #c62828;
+
+    /* Info / Neutral Progress (Submitted, Assigned, In Progress, Scheduled) */
+    --color-info-bg:        #e3f2fd;
+    --color-info-border:    #bbdefb;
+    --color-info-text:      #1565c0;
+    --color-info:           #1565c0;
+
+    /* -------------------------------------------------------------------------
+       4. Typography Scale (Strict Integer Pixels — Zero Half-Pixels)
+       ------------------------------------------------------------------------- */
+    --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: "Inter Tight", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --text-xs:   12px;  /* Smallest legible metadata, badge labels, table headers */
+    --text-sm:   13px;  /* Secondary text, table data cells, input helpers */
+    --text-base: 14px;  /* Standard UI body text, standard form inputs */
+    --text-md:   16px;  /* Card titles, section headings, sub-headers */
+    --text-lg:   20px;  /* Modal titles, prominent stat numbers */
+    --text-xl:   24px;  /* Main workspace / dashboard titles */
+    --text-2xl:  28px;  /* Hero KPI figures, major landing headlines */
+
+    /* -------------------------------------------------------------------------
+       5. Font Weights
+       ------------------------------------------------------------------------- */
+    --font-normal:   400;  /* Standard prose and body text */
+    --font-medium:   500;  /* Form labels, table header titles */
+    --font-semibold: 600;  /* Headings, buttons, badge text, card titles */
+    --font-bold:     700;  /* Primary page titles, prominent KPI numbers */
+
+    /* -------------------------------------------------------------------------
+       6. Border Radii
+       ------------------------------------------------------------------------- */
+    --radius-sm:   4px;    /* Badges, chips, small tags */
+    --radius-md:   6px;    /* Standard inputs, action buttons, filter tabs */
+    --radius-lg:   8px;    /* Internal cards, panels, table containers */
+    --radius-xl:   12px;   /* Framed outer card architecture, modal dialogs */
+    --radius-full: 9999px; /* Status pills, circular avatars */
+
+    /* Aliases */
+    --slr-radius-control: var(--radius-md);
+    --slr-radius-card:    var(--radius-lg);
+
+    /* -------------------------------------------------------------------------
+       7. 4px Spacing Scale
+       ------------------------------------------------------------------------- */
+    --space-1:  4px;
+    --space-2:  8px;
+    --space-3:  12px;
+    --space-4:  16px;
+    --space-5:  20px;
+    --space-6:  24px;
+    --space-8:  32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    /* -------------------------------------------------------------------------
+       8. Elevation & Realistic Depth Shadows (3 Levels + Modal)
+       ------------------------------------------------------------------------- */
+    --shadow-sm:     0 1px 2px rgba(43, 37, 36, 0.04);
+    --shadow-md:     0 4px 12px rgba(43, 37, 36, 0.08);
+    --shadow-lg:     0 8px 24px rgba(119, 34, 33, 0.12);
+    --shadow-dialog: 0 16px 44px rgba(43, 37, 36, 0.22);
+    --slr-shadow-card: var(--shadow-sm);
+
+    /* -------------------------------------------------------------------------
+       9. Named Z-Index Layers
+       ------------------------------------------------------------------------- */
+    --z-base:           1;
+    --z-dropdown:       100;
+    --z-sticky:         200;
+    --z-modal-backdrop: 500;
+    --z-modal:          600;
+    --z-toast:          1000;
+
+    /* -------------------------------------------------------------------------
+       10. Control Heights
+       ------------------------------------------------------------------------- */
+    --control-height:         36px; /* Standard desktop height for inputs & buttons */
+    --control-height-compact: 30px; /* Inline table actions */
+    --control-height-touch:   44px; /* Mobile / touch friendly minimum (< 820px) */
+
+    /* -------------------------------------------------------------------------
+       11. Shell Dimensions & Layout Variables
+       ------------------------------------------------------------------------- */
+    --sidebar-width: 250px;
+    --topbar-height: 56px;
+
+    /* -------------------------------------------------------------------------
+       12. Backward Compatibility & Defined Aliases
+       ------------------------------------------------------------------------- */
+    --navy:               #152238;
+    --font-modern:        var(--font-sans);
+    --slr-crimson:        var(--slr-maroon);
+    --slr-text-main:      var(--slr-text);
+    --slr-canvas-bg:      var(--slr-bg);
+    --slr-border-flat:    var(--slr-border);
+    --slr-sidebar-border: var(--slr-border-soft);
+    --slr-sidebar-dark:   var(--slr-maroon-dark);
+}

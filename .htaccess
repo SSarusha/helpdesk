@@ -1,0 +1,35 @@
+# Sri Lanka Railways ICT Support & Maintenance Management System
+# Apache Root Directory Configuration
+
+# 1. Disable Directory Browsing (Hide file list)
+Options -Indexes
+
+# 2. Set Default Directory Index
+DirectoryIndex index.php frontend/index.html
+
+# 3. Apache URL Rewriting & Protection
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny direct access to backend directory (except public)
+    RewriteRule ^backend/(?!public/).* - [F,L]
+
+    # Block direct access to hidden files, environment files, and SQL schemas
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule \.(sql|env.*|log|bat)$ - [F,L]
+
+    # Send API requests through the root front controller.
+    RewriteRule ^api(?:/.*)?$ index.php [L,QSA]
+
+    # Send root visits through the root front controller.
+    RewriteRule ^$ index.php [L]
+</IfModule>
+
+# 4. Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+

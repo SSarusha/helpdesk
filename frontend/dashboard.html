@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#772221">
+    <meta name="description" content="AO/BO Support Desk Dashboard for SLR IT Support Help Desk System.">
+    <title>AO/BO Support Desk | SLR IT Support Help Desk System</title>
+    <link rel="icon" type="image/png" href="img/slr_favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/tokens.css?v=34">
+    <link rel="stylesheet" href="css/base.css?v=38">
+    <link rel="stylesheet" href="css/layout.css?v=38">
+    <link rel="stylesheet" href="css/components.css?v=47">
+    <link rel="stylesheet" href="css/modals.css?v=38">
+    <link rel="stylesheet" href="css/admin.css?v=40">
+    <link rel="stylesheet" href="css/refinements.css?v=55">
+    <link rel="stylesheet" href="css/admin-refinements.css?v=36">
+    <link rel="stylesheet" href="css/network.css?v=6">
+    <script src="js/core/api.js?v=37" defer></script>
+    <script src="js/core/ui.js?v=37" defer></script>
+    <script src="js/core/format.js?v=37" defer></script>
+    <script src="js/core/ticket-detail.js?v=37" defer></script>
+    <script src="js/core/auth.js?v=37" defer></script>
+    <script src="js/core/layout.js?v=38" defer></script>
+    <script src="js/core/notifications.js?v=41" defer></script>
+    <script src="js/widgets/scanner.js?v=37" defer></script>
+    <script src="js/core/asset-confirmation.js?v=2" defer></script>
+    <script src="js/core/ticket-submission-confirmation.js?v=1" defer></script>
+    <script src="js/core/problem-category-filter.js?v=1" defer></script>
+    <script src="js/core/camera-capture.js?v=1" defer></script>
+    <script src="js/core/asset-specs.js?v=1" defer></script>
+    <script src="js/pages/dashboard.js?v=51" defer></script>
+    <script src="js/pages/network.js?v=5" defer></script>
+    <script src="js/core/asset-type-picker.js?v=1" defer></script>
+</head>
+<body class="dashboard-page admin-page">
+    <!-- Topbar Navigation (Flat 2D, Clean Page Title, User Profile Badge, Sign Out) -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="dashboard-sidebar" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <span class="topbar-page-title" id="topbar-active-title">Track Tickets</span>
+        </div>
+
+        <div class="topbar-user">
+            <button type="button" class="user-profile-badge" aria-label="Open profile and account settings" aria-haspopup="dialog">
+                <span class="user-avatar-circle" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                    </svg>
+                </span>
+                <span class="user-meta">
+                    <strong id="user-name">Loading…</strong>
+                    <span class="user-unit-wrap">
+                        <span class="role-pill">AO / BO</span>
+                        <span id="user-unit" class="unit-name">ICT Division</span>
+                    </span>
+                </span>
+                <span class="user-status-mark" aria-label="Account verified">
+                    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 111.414-1.414L8.5 12.086l6.793-6.793a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                </span>
+            </button>
+            <button class="signout-btn" id="logout-button" type="button" aria-label="Sign out of the system">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h6a1 1 0 100-2H4V5h5a1 1 0 100-2H3zm9.707 4.293a1 1 0 010 1.414L10.414 11H17a1 1 0 110 2h-6.586l2.293 2.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Sign out</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="dashboard-app-layout">
+        <aside class="dashboard-sidebar" id="dashboard-sidebar" aria-label="AO/BO workspace navigation">
+            <!-- Pinned Ambient Train Platform Artwork at Bottom of Sidebar -->
+            <div class="sidebar-bottom-art" aria-hidden="true"></div>
+            <div class="sidebar-gradient-overlay" aria-hidden="true"></div>
+
+            <!-- Brand Header: 24px Top Padding, Crisp Professional Typography -->
+            <a class="rail-brand" href="dashboard.html" aria-label="SLR IT Support Help Desk System">
+                <span class="rail-mark" aria-hidden="true">
+                    <img src="img/slr_logo_transparent.png" alt="Sri Lanka Railways Crest" width="36" height="36">
+                </span>
+                <span class="rail-titles">
+                    <strong>Sri Lanka Railways</strong>
+                    <small>IT Support Help Desk System</small>
+                </span>
+            </a>
+
+            <div class="sidebar-nav-group">
+                <span class="sidebar-heading">Support Desk</span>
+                <nav class="sidebar-nav" id="ao-bo-sidebar-nav" aria-label="Support desk">
+                    <button class="sidebar-nav-item active" type="button" data-view="unit-tickets" aria-controls="view-unit-tickets" aria-current="page">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Track Tickets</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="create-ticket" aria-controls="view-create-ticket">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Create Support Ticket</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="create-subject" aria-controls="view-create-subject">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                        </svg>
+                        <span>Create Subject Account</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="user-management" aria-controls="view-user-management">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                        </svg>
+                        <span>User Management</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="register-asset" aria-controls="view-register-asset">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm6 2a1 1 0 00-2 0v1H6a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2H9V7z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Register Asset</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="department-assets" aria-controls="view-department-assets">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Department Assets</span>
+                        <span class="nav-badge-pill" id="nav-dept-assets-badge" style="display: none;">0</span>
+                    </button>
+                    <button class="sidebar-nav-item" type="button" data-view="branch-network" aria-controls="view-branch-network">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M2.93 7.93a10 10 0 0114.14 0 1 1 0 001.42-1.42 12 12 0 00-16.98 0 1 1 0 001.42 1.42zM5.76 10.76a6 6 0 018.48 0 1 1 0 001.42-1.42 8 8 0 00-11.32 0 1 1 0 001.42 1.42zM8.59 13.59a2 2 0 012.82 0 1 1 0 001.42-1.42 4 4 0 00-5.66 0 1 1 0 001.42 1.42zM10 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Network</span>
+                    </button>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="dashboard-content">
+            <p class="global-message" id="global-message" role="status" aria-live="polite"></p>
+
+            <section class="ao-bo-view-panel" id="view-create-subject" data-view-panel="create-subject" aria-labelledby="create-subject-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="create-subject-heading">Create Subject Account</h1>
+                        <p class="header-desc">Create an account for a staff member in your department.</p>
+                    </div>
+                </header>
+
+                <section class="panel subject-account-panel" aria-labelledby="subject-account-title">
+                    <div class="panel-heading">
+                        <div class="panel-title-group">
+                            <h2 id="subject-account-title">Account Details</h2>
+                        </div>
+                    </div>
+                    <p class="small-muted panel-sub-muted">Subject tickets will appear in your department review queue.</p>
+                    <form id="subject-account-form" class="two-column-fields form-section-card subject-account-form" novalidate>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="subject-assigned-branch">Assigned branch / department</label>
+                            <input id="subject-assigned-branch" class="form-control" type="text" readonly disabled aria-describedby="subject-branch-help" style="background-color: var(--slr-surface-subtle, #f6f4f1); color: var(--slr-text-muted, #645c58); cursor: not-allowed;">
+                            <small id="subject-branch-help" class="small-muted">Subject accounts are registered under your branch only.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-full-name">Full name <span class="required-mark">*</span></label>
+                            <input id="subject-full-name" name="full_name" maxlength="150" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-employee-number">Employee number <span class="required-mark">*</span></label>
+                            <input id="subject-employee-number" name="employee_number" maxlength="50" autocomplete="off" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-username">Username <span class="required-mark">*</span></label>
+                            <input id="subject-username" name="username" minlength="3" maxlength="100" autocomplete="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-email">Email address <span class="required-mark">*</span></label>
+                            <input id="subject-email" name="email" type="email" maxlength="255" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject-password">Initial password <span class="required-mark">*</span></label>
+                            <input id="subject-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                            <small class="small-muted">Use 8–72 characters and provide the initial password securely to the staff member.</small>
+                        </div>
+                        <div class="form-group account-create-action">
+                            <button class="primary-button" id="create-subject-button" type="submit">Create Subject Account</button>
+                        </div>
+                        <p id="subject-account-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </section>
+
+            <section class="ao-bo-view-panel" id="view-user-management" data-view-panel="user-management" aria-labelledby="user-management-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="user-management-heading">User Management</h1>
+                        <p class="header-desc">Manage subject accounts registered in your organization unit.</p>
+                    </div>
+                </header>
+
+                <section class="panel" aria-labelledby="subject-users-title">
+                    <div class="panel-heading">
+                        <div class="panel-title-group">
+                            <h2 id="subject-users-title">Subject Accounts</h2>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button class="primary-button compact-button" id="ao-bo-add-subject-btn" type="button">Add Subject Account</button>
+                            <button class="secondary-button compact-button" id="refresh-subject-accounts" type="button">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="form-section-card inventory-section-card">
+                        <p class="small-muted panel-sub-muted">All subject accounts in your organization unit are shown.</p>
+                        <p id="subject-account-count" class="small-muted inventory-count" aria-live="polite"></p>
+                        <div class="inventory-table-wrap">
+                            <table class="inventory-table subject-account-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Full name</th>
+                                        <th scope="col">Username</th>
+                                        <th scope="col">Email address</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="subject-account-list" aria-live="polite"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+            <section class="ao-bo-view-panel" id="view-create-ticket" data-view-panel="create-ticket" aria-labelledby="create-ticket-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="create-ticket-heading">Create Support Ticket</h1>
+                        <p class="header-desc">Submit a technical service request for equipment in your department.</p>
+                    </div>
+                </header>
+
+            <!-- Left Panel: Ticket Submission & Asset Lookup -->
+            <div class="panel submission-panel" id="ticket-submission">
+                <div class="panel-heading">
+                    <div class="panel-title-group">
+                        <h2>Ticket Details</h2>
+                    </div>
+                </div>
+
+                <form id="ticket-form" novalidate>
+                    <!-- Section A: Asset Identification -->
+                    <fieldset class="asset-fieldset form-section-card" id="asset-selection">
+                        <legend class="section-legend">
+                            <span class="legend-num">1</span>
+                            <span>Asset Selection</span>
+                            <span class="required-mark">*</span>
+                        </legend>
+
+                        <div class="form-group">
+                            <label for="ticket-device-type">Device Type <span class="required-mark">*</span></label>
+                            <select id="ticket-device-type" required>
+                                <option value="">Choose a device type</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticket-asset-serial">Serial Number <span class="required-mark">*</span></label>
+                            <div class="subject-asset-search-wrap" id="ticket-asset-search-wrap">
+                                <input id="ticket-asset-serial" type="search" class="form-control" required disabled
+                                    placeholder="Select a device type first"
+                                    aria-label="Search serial numbers in your operating unit"
+                                    aria-autocomplete="list" aria-controls="ticket-asset-results" aria-expanded="false"
+                                    autocomplete="off">
+                                <div id="ticket-asset-results" class="subject-asset-results" role="listbox"
+                                    aria-label="Matching serial numbers" hidden></div>
+                            </div>
+                            <p id="ticket-asset-load-message" class="small-muted" role="status" aria-live="polite"></p>
+                        </div>
+                        <div class="form-group">
+                            <button class="secondary-button scan-button" id="scan-serial" type="button" aria-label="Scan asset barcode or QR code">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3M8 12h8M9 9v6m3-6v6m3-6v6"></path>
+                                </svg>
+                                <span>Scan Barcode</span>
+                            </button>
+                        </div>
+                        <p class="small-muted scan-help">Choose the device type first. Serial numbers are limited to assets registered in your operating unit.</p>
+
+                        <input type="hidden" id="asset-id" name="asset_id">
+
+                    </fieldset>
+
+                    <!-- Section B: Problem Diagnosis -->
+                    <div class="form-section-card">
+                        <div class="section-legend">
+                            <span class="legend-num">2</span>
+                            <span>Issue Diagnosis</span>
+                            <span class="required-mark">*</span>
+                        </div>
+
+                        <div class="form-group">
+                            <input id="problem-source" name="problem_source" type="hidden" value="common">
+                            <label for="common-problem">Problem / Issue Category <span class="required-mark">*</span></label>
+                            <select id="common-problem" name="common_problem_id" required>
+                                <option value="">Choose a problem category</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <p id="problem-category-message" class="small-muted" role="status" aria-live="polite"></p>
+                        </div>
+
+                        <div id="manual-problem-wrap" class="form-group" hidden>
+                            <label for="manual-problem-description">Describe the other problem category <span class="required-mark">*</span></label>
+                            <input id="manual-problem-description" name="manual_problem_description" type="text" maxlength="10000" placeholder="Specify the problem category">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="problem-details">Describe the issue <span class="required-mark">*</span></label>
+                            <textarea id="problem-details" name="problem_details" rows="3" maxlength="10000" required placeholder="Describe what occurred, any error messages displayed, and when the issue started."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticket-priority">Priority level <span class="required-mark">*</span></label>
+                            <select id="ticket-priority" name="severity" required>
+                                <option value="low">Low</option>
+                                <option value="medium">Normal</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Affected Worker & Attachments -->
+                    <div class="form-section-card">
+                        <div class="section-legend">
+                            <span class="legend-num">3</span>
+                            <span>Affected Personnel &amp; Evidence</span>
+                        </div>
+
+                        <div class="two-column-fields">
+                            <div class="form-group">
+                                <label for="worker-name">Reporter Name <span class="optional-label">(optional)</span></label>
+                                <input id="worker-name" name="affected_worker_name" maxlength="150" placeholder="Reporter name">
+                            </div>
+                            <div class="form-group">
+                                <label for="worker-number">Employee Number <span class="optional-label">(optional)</span></label>
+                                <input id="worker-number" name="affected_worker_employee_no" maxlength="50" placeholder="e.g. EMP-4921">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticket-attachments">Supporting Photos or Documents <span class="optional-label">(optional)</span></label>
+                            <input id="ticket-attachments" name="attachments[]" type="file" multiple data-camera-max-bytes="5242880" data-camera-max-files="5" accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.txt,.doc,.docx,image/*,application/pdf,text/plain">
+                            <p class="small-muted">Max 5 files (JPEG, PNG, WebP, PDF, DOCX). 20 MB total limit. Use Take Photo for a new image or Choose Files for existing files.</p>
+                        </div>
+
+                        <button class="primary-button full-button submit-ticket-btn" id="submit-ticket" type="submit">
+                            <span>Submit Ticket</span>
+                        </button>
+                        <button class="secondary-button full-button" id="cancel-ticket-edit" type="button" hidden>Cancel editing</button>
+                    </div>
+                </form>
+            </div>
+
+            </section>
+
+            <section class="ao-bo-view-panel" id="view-register-asset" data-view-panel="register-asset" aria-labelledby="register-asset-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="register-asset-heading">Register Department Asset</h1>
+                        <p class="header-desc">Add ICT equipment to your department's asset register.</p>
+                    </div>
+                </header>
+
+                <section class="panel asset-registration-panel" aria-labelledby="asset-registration-title">
+                    <div class="panel-heading">
+                        <div class="panel-title-group">
+                            <h2 id="asset-registration-title">Asset Details</h2>
+                        </div>
+                    </div>
+
+                    <fieldset id="asset-registration-fields" class="asset-registration-fields" aria-labelledby="asset-registration-title">
+                        <div class="form-section-card asset-registration-section">
+                            <div class="section-legend">
+                                <span class="legend-num">1</span>
+                                <span>Asset Information</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-asset-type">Asset Type <span class="required-mark">*</span></label>
+                                <select id="new-asset-type" data-asset-type-picker="true" required>
+                                    <option value="">Choose an active asset type</option>
+                                </select>
+                                <p id="asset-type-message" class="small-muted" role="status" aria-live="polite"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-serial">Serial Number <span class="required-mark">*</span></label>
+                                <input id="new-serial" maxlength="150" placeholder="e.g. PC-2026-HQ-019" required>
+                            </div>
+                            <div class="two-column-fields">
+                                <div class="form-group">
+                                    <label for="new-manufacturer">Manufacturer</label>
+                                    <input id="new-manufacturer" maxlength="100" placeholder="e.g. Dell, HP, Epson" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-model">Model</label>
+                                    <input id="new-model" maxlength="100" placeholder="e.g. OptiPlex 7090" required>
+                                </div>
+                            </div>
+                            <div class="two-column-fields">
+                                <div class="form-group">
+                                    <label for="new-asset-purchasing-date">Purchasing Date</label>
+                                    <input id="new-asset-purchasing-date" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-asset-warranty-period-value">Warranty Period</label>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                        <input id="new-asset-warranty-period-value" type="number" min="1" max="120" step="1" placeholder="e.g. 1, 2, 3">
+                                        <select id="new-asset-warranty-period-unit">
+                                            <option value="years">Years</option>
+                                            <option value="months">Months</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="two-column-fields">
+                                <div class="form-group">
+                                    <label for="new-asset-branch-received-date">Branch Received Date</label>
+                                    <input id="new-asset-branch-received-date" type="date">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-asset-warranty-expiry-display">Warranty Expiry Date (Auto-Calculated)</label>
+                                    <input id="new-asset-warranty-expiry-display" type="text" value="N/A" readonly aria-readonly="true" style="background: #f7f5f3; color: #5b5350;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <span id="new-asset-condition-heading" class="form-label">Condition <span class="required-mark">*</span></span>
+                                <label class="asset-condition-toggle">
+                                    <input id="new-asset-working-toggle" type="checkbox" role="switch" aria-labelledby="new-asset-condition-heading new-asset-condition-label" checked>
+                                    <span class="asset-condition-switch" aria-hidden="true"></span>
+                                    <strong id="new-asset-condition-label">Working</strong>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-asset-photo">Reference photo <span class="optional-label">(optional)</span></label>
+                                <input id="new-asset-photo" type="file" data-camera-max-bytes="2097152" accept="image/jpeg,image/png,image/webp">
+                                <p class="small-muted">JPEG, PNG, or WebP; maximum 2 MB. Photos are only visible to authorized staff.</p>
+                            </div>
+                            <div id="new-computer-specs" class="asset-type-specific-fields" hidden>
+                                <h3>Computer specifications</h3>
+                                <div class="two-column-fields">
+                                    <div class="form-group">
+                                        <label for="new-asset-processor">Processor</label>
+                                        <select id="new-asset-processor">
+                                            <option value="">Choose processor</option>
+                                            <option value="intel">Intel</option>
+                                            <option value="amd_ryzen">AMD Ryzen</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-asset-processor-gen">Processor Generation</label>
+                                        <input type="text" id="new-asset-processor-gen" maxlength="50" list="ao-processor-gen-list" placeholder="e.g. 12th Gen, Ryzen 5000">
+                                        <datalist id="ao-processor-gen-list">
+                                            <option value="8th Gen"></option>
+                                            <option value="10th Gen"></option>
+                                            <option value="11th Gen"></option>
+                                            <option value="12th Gen"></option>
+                                            <option value="13th Gen"></option>
+                                            <option value="14th Gen"></option>
+                                            <option value="Core Ultra Series 1"></option>
+                                            <option value="Ryzen 3000"></option>
+                                            <option value="Ryzen 5000"></option>
+                                            <option value="Ryzen 7000"></option>
+                                        </datalist>
+                                    </div>
+                                </div>
+                                <div class="two-column-fields">
+                                    <div class="form-group">
+                                        <label for="new-asset-ram">RAM Size</label>
+                                        <select id="new-asset-ram">
+                                            <option value="">Choose RAM</option>
+                                            <option value="4">4 GB</option>
+                                            <option value="8">8 GB</option>
+                                            <option value="16">16 GB</option>
+                                            <option value="32">32 GB</option>
+                                            <option value="64">64 GB</option>
+                                            <option value="128">128 GB</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-asset-ram-ddr">RAM Type (DDR)</label>
+                                        <select id="new-asset-ram-ddr">
+                                            <option value="">Choose DDR</option>
+                                            <option value="ddr3">DDR3</option>
+                                            <option value="ddr4">DDR4</option>
+                                            <option value="ddr5">DDR5</option>
+                                            <option value="lpddr4">LPDDR4</option>
+                                            <option value="lpddr5">LPDDR5</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Storage Drives (Type &amp; Capacity)</label>
+                                    <div id="new-asset-storage-list"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-asset-desk-group">Desk / Unit Group <span class="optional-label">(optional)</span></label>
+                                <select id="new-asset-desk-group">
+                                    <option value="">Standalone (No Desk Group)</option>
+                                </select>
+                                <input type="text" id="new-asset-desk-group-new" maxlength="120" placeholder="Enter new desk / unit name (e.g. Desk 01 - Accounts)" style="margin-top: 8px;" hidden>
+                            </div>
+                            <div id="new-printer-specs" class="asset-type-specific-fields" hidden>
+                                <h3>Printer specifications</h3>
+                                <div class="two-column-fields">
+                                    <div class="form-group">
+                                        <label for="new-printer-color-mode">Print color</label>
+                                        <select id="new-printer-color-mode">
+                                            <option value="">Choose print color</option>
+                                            <option value="color">Color</option>
+                                            <option value="black_white">Black and white</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="new-printer-duplex">Printing sides</label>
+                                        <select id="new-printer-duplex">
+                                            <option value="">Choose printing sides</option>
+                                            <option value="1">Duplex</option>
+                                            <option value="0">Single-sided</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dialog-actions">
+                                <button class="secondary-button" id="cancel-asset-edit" type="button" hidden>Cancel edit</button>
+                                <button class="primary-button" id="create-asset-button" type="button">Register Asset</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </section>
+            </section>
+
+            <section class="ao-bo-view-panel" id="view-department-assets" data-view-panel="department-assets" aria-labelledby="department-assets-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="department-assets-heading">Department Assets</h1>
+                        <p class="header-desc">View and search equipment registered to your organization unit.</p>
+                    </div>
+                </header>
+
+                <section class="panel asset-inventory-panel" id="department-assets" aria-labelledby="department-assets-title">
+                    <div class="panel-heading">
+                        <div class="panel-title-group">
+                            <h2 id="department-assets-title">Registered Equipment in Your Department</h2>
+                        </div>
+                        <div class="asset-inventory-actions">
+                            <button class="secondary-button compact-button" id="export-department-assets-csv" type="button">Export CSV</button>
+                            <button class="secondary-button compact-button" id="export-department-assets-pdf" type="button">Export PDF</button>
+                            <button class="secondary-button compact-button" id="refresh-department-assets" type="button">Refresh</button>
+                        </div>
+                    </div>
+                    <div class="asset-transfer-view-switcher" aria-label="Asset transfer lists">
+                        <button class="asset-transfer-button asset-transfer-button-permanent" id="show-permanent-asset-transfers" type="button">
+                            <span class="asset-transfer-button-title">
+                                <span>Permanent Transfers</span>
+                                <span class="nav-badge-pill" id="dept-perm-transfer-badge" style="display: none;">0</span>
+                            </span>
+                            <span class="asset-transfer-button-subtitle">View ownership changes</span>
+                        </button>
+                        <button class="asset-transfer-button asset-transfer-button-temporary" id="show-temporary-asset-transfers" type="button">
+                            <span class="asset-transfer-button-title">
+                                <span>Temporary Transfers</span>
+                                <span class="nav-badge-pill" id="dept-temp-transfer-badge" style="display: none;">0</span>
+                            </span>
+                            <span class="asset-transfer-button-subtitle">View loans and returns</span>
+                        </button>
+                    </div>
+                    <div class="form-section-card inventory-section-card">
+                        <div class="section-legend">
+                            <span class="legend-num">1</span>
+                            <span>Department Inventory</span>
+                        </div>
+                        <p class="small-muted panel-sub-muted">Equipment registered to <strong id="department-asset-unit">your department</strong>.</p>
+                        <div class="search-row inventory-search-row">
+                            <div class="search-input-wrap">
+                                <input id="department-asset-search" type="search" placeholder="Filter by serial number, type, model, or manufacturer" aria-label="Filter department asset inventory">
+                            </div>
+                            <button class="secondary-button search-btn" id="search-department-assets" type="button">Search</button>
+                            <button class="secondary-button" id="department-manage-desk-groups-btn" type="button">Desk Units</button>
+                        </div>
+                        <div class="asset-selection-bar" id="department-asset-selection-bar" hidden>
+                            <div class="asset-selection-summary">
+                                <span class="asset-selection-count" id="department-asset-selection-count">0</span>
+                                <span id="department-asset-selection-label">device(s) selected</span>
+                            </div>
+                            <div class="asset-selection-actions">
+                                <button class="primary-button compact-button" id="department-group-assets-btn" type="button">Group as Desk / Unit</button>
+                                <button class="secondary-button compact-button" id="department-ungroup-assets-btn" type="button" hidden>Remove from Desk Group</button>
+                                <button class="secondary-button compact-button" id="department-clear-asset-selection-btn" type="button">Clear</button>
+                            </div>
+                        </div>
+                        <p id="department-asset-count" class="small-muted inventory-count" aria-live="polite"></p>
+                        <div class="inventory-table-wrap">
+                            <table class="inventory-table department-asset-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" style="width: 34px;"><input type="checkbox" id="department-assets-select-all" aria-label="Select all visible department assets"></th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Serial number</th>
+                                        <th scope="col">Manufacturer</th>
+                                        <th scope="col">Model</th>
+                                        <th scope="col">Warranty</th>
+                                        <th scope="col">Condition</th>
+                                        <th scope="col">Registered</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="department-asset-list" aria-live="polite"></tbody>
+                            </table>
+                        </div>
+                        <button class="secondary-button load-more-button" id="load-more-department-assets" type="button" hidden>Load more assets</button>
+                    </div>
+                    <section class="form-section-card asset-transfer-list-panel" id="department-asset-transfers-panel" hidden>
+                        <div class="asset-transfer-list-heading">
+                            <h3 id="department-asset-transfers-title">Asset Transfers</h3>
+                            <button class="primary-button compact-button" id="back-to-department-assets" type="button">Back to Assets</button>
+                        </div>
+                        <div class="asset-transfer-direction-switcher" role="group" aria-label="Filter transfers by branch direction">
+                            <button class="asset-transfer-direction-button is-active" id="department-transfer-direction-from" type="button" data-direction="from" aria-pressed="true">From this branch</button>
+                            <button class="asset-transfer-direction-button" id="department-transfer-direction-to" type="button" data-direction="to" aria-pressed="false">To this branch</button>
+                        </div>
+                        <p id="department-asset-transfers-message" class="small-muted" role="status" aria-live="polite"></p>
+                        <div class="inventory-table-wrap">
+                            <table class="inventory-table department-asset-table">
+                                <thead>
+                                    <tr>
+                                        <th>Serial number</th>
+                                        <th>Asset</th>
+                                        <th>From branch</th>
+                                        <th>To branch</th>
+                                        <th>Requested / Transferred</th>
+                                        <th>Return by</th>
+                                        <th>Actual received</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="department-asset-transfers-list"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+            </section>
+
+            <section class="ao-bo-view-panel" id="view-branch-network" data-view-panel="branch-network" aria-labelledby="branch-network-heading" hidden>
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="branch-network-heading">Network</h1>
+                        <p class="header-desc">Record your branch internet connection and keep its package renewal dates up to date.</p>
+                    </div>
+                </header>
+                <section class="network-card network-records-card" aria-labelledby="branch-network-records-heading">
+                    <div class="network-card-heading network-admin-heading">
+                        <div>
+                            <h2 id="branch-network-records-heading">Current branch network details</h2>
+                            <p id="branch-network-unit-name" class="network-muted">Loading branch details...</p>
+                        </div>
+                        <div class="network-row-actions">
+                            <button type="button" class="primary-button" id="open-branch-network-modal">+ Add Connection</button>
+                            <button type="button" class="network-secondary-button" id="refresh-branch-network">Refresh</button>
+                        </div>
+                    </div>
+                    <p id="branch-network-message" class="network-message" role="status" aria-live="polite"></p>
+                    <div class="network-table-wrap">
+                        <table class="network-table network-records-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Connection No.</th>
+                                    <th scope="col">Service Provider</th>
+                                    <th scope="col">Package</th>
+                                    <th scope="col">Price (LKR)</th>
+                                    <th scope="col">Reload date</th>
+                                    <th scope="col">Expiry date</th>
+                                    <th scope="col">Last updated</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branch-network-records">
+                                <tr><td colspan="9" class="network-empty-cell">Loading branch network details...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="network-card network-records-card" aria-labelledby="branch-network-expired-heading">
+                    <div class="network-card-heading">
+                        <div>
+                            <h2 id="branch-network-expired-heading">Expired packages</h2>
+                            <p class="network-muted">Expired packages are kept here for reference and cannot be changed.</p>
+                        </div>
+                    </div>
+                    <div class="network-table-wrap">
+                        <table class="network-table network-history-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Connection No.</th>
+                                    <th scope="col">Service Provider</th>
+                                    <th scope="col">Package</th>
+                                    <th scope="col">Price (LKR)</th>
+                                    <th scope="col">Reload date</th>
+                                    <th scope="col">Expiry date</th>
+                                    <th scope="col">Last updated</th>
+                                    <th scope="col">Archived on</th>
+                                    <th scope="col">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="branch-network-expired-records">
+                                <tr><td colspan="9" class="network-empty-cell">Loading expired packages...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <dialog class="app-dialog" id="branch-network-dialog" aria-labelledby="branch-network-dialog-title">
+                    <div class="dialog-content network-dialog-content">
+                        <div class="dialog-header">
+                            <h2 id="branch-network-dialog-title">Add Network Connection</h2>
+                            <p class="dialog-sub">Record your branch contact numbers and internet/data connection details.</p>
+                        </div>
+                        <form id="branch-network-form">
+                            <div class="dialog-body">
+                                <p id="branch-network-modal-message" class="network-message" role="status" aria-live="polite"></p>
+                                <div class="network-form">
+                                    <label class="network-field">
+                                        <span>External landline number (10 digits)</span>
+                                        <input id="branch-network-landline" name="contact_phone" type="tel" maxlength="12" inputmode="numeric" pattern="\d{10}" title="10-digit external landline number" placeholder="e.g. 0112435882">
+                                    </label>
+                                    <label class="network-field">
+                                        <span>Internal intercom extension (4 digits)</span>
+                                        <input id="branch-network-intercom" name="intercom_extension" type="text" maxlength="4" inputmode="numeric" pattern="\d{4}" title="4-digit internal intercom extension" placeholder="e.g. 4022">
+                                    </label>
+                                    <div class="network-connections-section">
+                                        <div class="network-connections-header">
+                                            <span>Internet / Data Connections</span>
+                                            <button type="button" class="network-secondary-button" id="branch-add-connection-btn">+ Add Another Connection</button>
+                                        </div>
+                                        <div id="branch-network-connections-list" class="network-connections-list"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dialog-actions">
+                                <button class="network-secondary-button" type="button" id="branch-network-cancel">Cancel</button>
+                                <button class="primary-button" type="submit" id="branch-network-save">Save Network Details</button>
+                            </div>
+                        </form>
+                    </div>
+                </dialog>
+            </section>
+
+            <section class="ao-bo-view-panel active" id="view-unit-tickets" data-view-panel="unit-tickets" aria-labelledby="unit-tickets-heading">
+                <header class="dashboard-header-block">
+                    <div class="header-intro">
+                        <h1 id="unit-tickets-heading">Track Support Tickets</h1>
+                        <p class="header-desc">Review ticket progress and resolution updates for your organization unit.</p>
+                    </div>
+                </header>
+
+
+
+                <div class="form-section-card ticket-summary-section">
+                    <div class="section-legend">
+                        <span class="legend-num">1</span>
+                        <span>Ticket Summary</span>
+                    </div>
+                    <section class="admin-kpi-grid kpi-grid" aria-label="Ticket summary">
+                        <article class="admin-kpi-card kpi-card kpi-total ticket-filter-card active" data-ticket-filter="all" role="button" tabindex="0" aria-pressed="true">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Total Requests</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/><path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h6a1 1 0 100-2H7zm0 4a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-total">0</span>
+                            <span class="kpi-hint kpi-sub">Submitted from your unit</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card kpi-active ticket-filter-card" data-ticket-filter="active" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Active &bull; In Progress</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-active">0</span>
+                            <span class="kpi-hint kpi-sub">Under technician handling</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card kpi-closed ticket-filter-card" data-ticket-filter="resolved" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Resolved &bull; Closed</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-closed">0</span>
+                            <span class="kpi-hint kpi-sub">Successfully returned to service</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card ticket-filter-card" data-ticket-filter="rejected_department" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Rejected by Department</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-rejected-department">0</span>
+                            <span class="kpi-hint kpi-sub">Declined during department review</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card ticket-filter-card" data-ticket-filter="rejected_admin" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Rejected by Admin</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-rejected-admin">0</span>
+                            <span class="kpi-hint kpi-sub">Declined during administrator review</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card kpi-pending-review ticket-filter-card" data-action="show-pending-reviews" role="button" tabindex="0" aria-controls="pending-review-queue" aria-label="Show subject tickets awaiting review">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Pending Review</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-pending-review">0</span>
+                            <span class="kpi-hint kpi-sub">Subject tickets awaiting your decision</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card ticket-filter-card" data-ticket-filter="waiting_admin" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Waiting for Admin Assignment</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-waiting-admin">0</span>
+                            <span class="kpi-hint kpi-sub">In the administrator queue</span>
+                        </article>
+                        <article class="admin-kpi-card kpi-card ticket-filter-card" data-ticket-filter="reopened" role="button" tabindex="0" aria-pressed="false">
+                            <div class="kpi-card-head">
+                                <span class="kpi-label">Reopened</span>
+                                <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg></span>
+                            </div>
+                            <span class="kpi-number kpi-value" id="stat-reopened">0</span>
+                            <span class="kpi-hint kpi-sub">Returned for further work</span>
+                        </article>
+                    </section>
+                </div>
+
+                <section class="panel tickets-panel" id="unit-tickets" aria-labelledby="tickets-title">
+                    <div class="panel-heading">
+                        <div class="panel-title-group">
+                            <h2 id="tickets-title">Unit Ticket Tracking</h2>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button class="secondary-button compact-button" id="ao-bo-needs-review-filter-btn" type="button">Needs Your Review</button>
+                            <button class="primary-button compact-button" id="ao-bo-new-ticket-btn" type="button">New Ticket</button>
+                            <button class="secondary-button compact-button refresh-btn" id="refresh-tickets" type="button" aria-label="Refresh ticket list">
+                                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-section-card ticket-history-section">
+                        <div class="section-legend">
+                            <span class="legend-num">2</span>
+                            <span>Ticket Records</span>
+                        </div>
+                            <p class="small-muted panel-sub-muted">Tickets lodged by your operating unit, including review and repair status.</p>
+                        <section class="department-review-block" id="pending-review-queue" aria-labelledby="department-review-title">
+                            <div class="department-review-heading">
+                                <div>
+                                    <h3 id="department-review-title">Subject Tickets Awaiting Your Review</h3>
+                                    <p class="small-muted">Accept a ticket to send it to administrators, or reject it with a reason.</p>
+                                </div>
+                                <button class="secondary-button compact-button" id="refresh-pending-reviews" type="button">Refresh</button>
+                            </div>
+                            <div id="department-review-list" class="ticket-list" aria-live="polite"></div>
+                            <button class="secondary-button load-more-button" id="load-more-reviews" type="button" hidden>Load more reviews</button>
+                        </section>
+                        <div class="search-row inventory-search-row ticket-search-row" style="margin-bottom: 12px;">
+                            <label for="ticket-search-column">Search by</label>
+                            <select id="ticket-search-column" aria-label="Ticket search column">
+                                <option value="ticket_number">Ticket number</option>
+                                <option value="problem">Problem</option>
+                                <option value="affected_worker">Affected worker</option>
+                                <option value="asset_serial">Asset serial</option>
+                                <option value="status">Status</option>
+                            </select>
+                            <input id="ticket-search-term" type="search" maxlength="100" placeholder="Enter search text" aria-label="Search tickets">
+                            <button class="secondary-button search-btn" id="search-tickets" type="button">Search</button>
+                            <button class="secondary-button search-btn" id="clear-ticket-search" type="button">Clear</button>
+                        </div>
+                        <div class="admin-table-container inventory-table-wrap ticket-table-wrap">
+                                <table class="inventory-table ticket-table">
+                                    <caption class="admin-sr-only">Department support tickets record</caption>
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" style="width: 165px;">Ticket number</th>
+                                            <th scope="col" style="min-width: 240px;">Reason &amp; Equipment</th>
+                                            <th scope="col" style="width: 180px;">Affected staff</th>
+                                            <th scope="col" style="width: 95px;">Severity</th>
+                                            <th scope="col" style="width: 120px;">Status</th>
+                                            <th scope="col" class="col-actions" style="width: 115px;">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ticket-list" aria-live="polite"></tbody>
+                                </table>
+                            </div>
+                        <button class="secondary-button load-more-button" id="load-more-tickets" type="button" hidden>Load more tickets</button>
+                    </div>
+                </section>
+            </section>
+
+        </main>
+    </div>
+
+    <dialog id="ticket-detail-dialog" class="review-dialog ticket-detail-dialog" aria-labelledby="ticket-detail-title">
+        <div class="dialog-header">
+            <span class="dialog-badge">Ticket record</span>
+            <h2 id="ticket-detail-title">Ticket details</h2>
+            <p id="ticket-detail-subtitle" class="small-muted"></p>
+        </div>
+        <div class="dialog-body">
+            <!-- Handover & Lifecycle Notification Banner for AO/BO -->
+            <div id="ticket-handover-panel" class="ao-handover-panel" style="display: none; margin-bottom: 20px;"></div>
+            <div id="ticket-detail-resolved-banner" class="status-alert-banner alert-resolved" style="display: none; background: #e8f5e9; border: 1px solid #81c784; color: #1b5e20; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;">
+                <div style="font-weight: 700; margin-bottom: 4px;">🛠️ Technician Marked This Issue as Fixed</div>
+                <p style="margin: 0; font-size: 0.9rem;">Please verify whether the issue is resolved on the affected hardware or user station. If satisfied, click <strong>Review &amp; Confirm Fix</strong> to close this ticket. If problems remain, you may reopen it.</p>
+            </div>
+
+            <dl class="ticket-detail-grid">
+                <div><dt>Ticket number</dt><dd id="ticket-detail-number"></dd></div>
+                <div><dt>Status</dt><dd><span id="ticket-detail-status" class="status-badge"></span></dd></div>
+                <div><dt>Reason</dt><dd id="ticket-detail-reason"></dd></div>
+                <div><dt>Asset</dt><dd id="ticket-detail-asset"></dd></div>
+                <div><dt>Affected worker</dt><dd id="ticket-detail-worker"></dd></div>
+                <div><dt>Employee number</dt><dd id="ticket-detail-employee"></dd></div>
+                <div><dt>Contact number</dt><dd id="ticket-detail-contact"></dd></div>
+                <div><dt>Submitted by</dt><dd id="ticket-detail-submitter"></dd></div>
+                <div><dt>Severity</dt><dd id="ticket-detail-severity"></dd></div>
+                <div><dt>Submitted</dt><dd id="ticket-detail-date"></dd></div>
+                <div><dt>Department review</dt><dd id="ticket-detail-department-review"></dd></div>
+                <div><dt>Assigned technician</dt><dd id="ticket-detail-technician"></dd></div>
+                <div><dt>Technician contact</dt><dd id="ticket-detail-technician-contact"></dd></div>
+                <div><dt>Assignment progress</dt><dd id="ticket-detail-assignment-status"></dd></div>
+                <div><dt>Assigned date</dt><dd id="ticket-detail-assigned-at"></dd></div>
+                <div><dt>Work started</dt><dd id="ticket-detail-work-started"></dd></div>
+                <div class="ticket-detail-wide"><dt>Problem details</dt><dd id="ticket-detail-description"></dd></div>
+                <div class="ticket-detail-wide" id="ticket-detail-rejection-wrap" hidden><dt>Rejection reason</dt><dd id="ticket-detail-rejection"></dd></div>
+                <div class="ticket-detail-wide"><dt>Technician resolution</dt><dd id="ticket-detail-resolution"></dd></div>
+            </dl>
+            <section class="ticket-detail-section" aria-labelledby="ticket-detail-files-title">
+                <h3 id="ticket-detail-files-title">Uploaded Evidence &amp; Attachments</h3>
+                <div id="ticket-detail-attachments"></div>
+            </section>
+            <section class="ticket-detail-section" id="ticket-detail-inspections-section" aria-labelledby="ticket-detail-inspections-title">
+                <h3 id="ticket-detail-inspections-title">Technician Inspections &amp; Visits</h3>
+                <div id="ticket-detail-inspections" class="inspections-list-container"></div>
+            </section>
+            <section class="ticket-detail-section" id="ticket-detail-remote-sessions-section" aria-labelledby="ticket-detail-remote-title" hidden>
+                <h3 id="ticket-detail-remote-title">Remote Assistance Sessions (AnyDesk / TeamViewer)</h3>
+                <div id="ticket-detail-remote-sessions" class="inspections-list-container"></div>
+            </section>
+            <section class="ticket-detail-section" aria-labelledby="ticket-detail-history-title">
+                <h3 id="ticket-detail-history-title">History</h3>
+                <ol id="ticket-detail-events" class="event-list"></ol>
+            </section>
+        </div>
+        <div class="dialog-actions">
+            <button class="danger-button" id="ticket-detail-department-reject" type="button" hidden>Reject</button>
+            <button class="primary-button" id="ticket-detail-department-accept" type="button" hidden>Accept and send to admin</button>
+            <button class="secondary-button" id="close-ticket-detail" type="button">Close</button>
+            <button class="secondary-button" id="print-ticket-summary" type="button">Print Ticket</button>
+            <button class="primary-button" id="dispatch-device-action-btn" type="button" style="display: none;">Dispatch Device with Carrier</button>
+            <button class="primary-button btn-success" id="confirm-collect-action-btn" type="button" style="display: none;">✓ Confirm Device Collected</button>
+            <button class="danger-button" id="reopen-closed-ticket-btn" type="button" style="display: none;">Reopen Ticket (Issue Returned)</button>
+            <button class="primary-button" id="review-ticket-detail" type="button" hidden>✓ Review &amp; Confirm Fix</button>
+        </div>
+    </dialog>
+
+    <section id="ticket-print-sheet" class="ticket-print-sheet" aria-hidden="true">
+        <div class="ticket-print-document">
+            <!-- Header Section with Official Crest & Agency Identification -->
+            <header class="ticket-print-header">
+                <div class="ticket-print-logo-row">
+                    <img src="img/slr_logo_transparent.png" alt="Sri Lanka Railways Crest" class="ticket-print-logo" width="44" height="44">
+                    <div class="ticket-print-agency-block">
+                        <div class="ticket-print-agency-name">Sri Lanka Railways</div>
+                        <div class="ticket-print-doc-title">Support Ticket Summary</div>
+                    </div>
+                    <div class="ticket-print-meta-badge">
+                        <span class="ticket-print-ref-label">Ticket Ref</span>
+                        <strong class="ticket-print-ref-number" id="print-ticket-number">—</strong>
+                    </div>
+                </div>
+                <div class="ticket-print-header-bar">
+                    <span><strong>Printed:</strong> <span id="print-ticket-generated-date">—</span></span>
+                </div>
+            </header>
+
+            <!-- 2-Column Sections -->
+            <div class="ticket-print-grid-2col">
+                <!-- Card 1: Incident & Ticket Record -->
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">1. Incident &amp; Ticket Record</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Current Status:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-status">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Priority:</span>
+                            <span class="ticket-print-value" id="print-ticket-priority">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Lodged Date:</span>
+                            <span class="ticket-print-value" id="print-ticket-submitted">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Assigned Date:</span>
+                            <span class="ticket-print-value" id="print-ticket-assigned">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Department & Requester Information -->
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">2. Department &amp; Staff Origin</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Department / Unit:</span>
+                            <span class="ticket-print-value" id="print-ticket-department">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Affected Staff:</span>
+                            <span class="ticket-print-value" id="print-ticket-worker">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Contact Number:</span>
+                            <span class="ticket-print-value" id="print-ticket-contact">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Submitted By:</span>
+                            <span class="ticket-print-value" id="print-ticket-submitter">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Hardware Asset Details -->
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">3. Equipment / Asset Details</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Asset:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-asset">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Serial Number:</span>
+                            <span class="ticket-print-value" id="print-ticket-serial" style="font-family: monospace;">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Category / Type:</span>
+                            <span class="ticket-print-value" id="print-ticket-type">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Model / Specs:</span>
+                            <span class="ticket-print-value" id="print-ticket-model">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Technical Support & Assignment -->
+                <div class="ticket-print-card">
+                    <h3 class="ticket-print-card-title">4. Assigned Technical Support</h3>
+                    <div class="ticket-print-card-body">
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Technician:</span>
+                            <span class="ticket-print-value"><strong id="print-ticket-technician">—</strong></span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Technician Phone:</span>
+                            <span class="ticket-print-value" id="print-ticket-technician-contact">—</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Service Desk:</span>
+                            <span class="ticket-print-value">SLR Central ICT Support Desk</span>
+                        </div>
+                        <div class="ticket-print-row">
+                            <span class="ticket-print-label">Handling Mode:</span>
+                            <span class="ticket-print-value" id="print-ticket-handling">Field / Workshop Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 (Full Width): Reported Fault & Problem Details -->
+            <div class="ticket-print-card ticket-print-card-wide" style="margin-top: 8px;">
+                <h3 class="ticket-print-card-title">5. Reported Fault &amp; Issue Description</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-row" style="margin-bottom: 5px;">
+                        <span class="ticket-print-label" style="width: 120px;">Reported Issue:</span>
+                        <span class="ticket-print-value"><strong id="print-ticket-reason">—</strong></span>
+                    </div>
+                    <div>
+                        <span class="ticket-print-label" style="display: block; margin-bottom: 3px;">Problem Details &amp; Operational Impact:</span>
+                        <div class="ticket-print-text-box" id="print-ticket-description">—</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 (Full Width): Equipment Transport & Workshop Handover Details (displayed when ticket has handover/transit) -->
+            <div class="ticket-print-card ticket-print-card-wide" id="print-ticket-handover-card" style="margin-top: 8px; display: none;">
+                <h3 class="ticket-print-card-title">6. Equipment Transport &amp; Workshop Handover</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-grid-2col" style="gap: 12px; margin-bottom: 0;">
+                        <div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Destination Workshop:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-destination">SLR Central ICT Workshop, GMR Office ICT Branch</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Carrier / Transporter:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-carrier">—</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Carrier Contact Phone:</span>
+                                <span class="ticket-print-value" id="print-ticket-carrier-contact">—</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Dispatched Date &amp; Time:</span>
+                                <span class="ticket-print-value" id="print-ticket-dispatched-date">—</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Custody / Workshop Status:</span>
+                                <span class="ticket-print-value"><strong id="print-ticket-workshop-status">—</strong></span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Workshop Received By:</span>
+                                <span class="ticket-print-value" id="print-ticket-received-by">Pending physical arrival</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Arrival Confirmed Date:</span>
+                                <span class="ticket-print-value" id="print-ticket-received-date">—</span>
+                            </div>
+                            <div class="ticket-print-row">
+                                <span class="ticket-print-label" style="width: 140px;">Transport Notes / Package:</span>
+                                <span class="ticket-print-value" id="print-ticket-transport-notes">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 (Full Width): Resolution Details -->
+            <div class="ticket-print-card ticket-print-card-wide" id="print-ticket-resolution-card" style="margin-top: 8px;">
+                <h3 class="ticket-print-card-title" id="print-ticket-resolution-title">7. Technical Resolution &amp; Actions Taken</h3>
+                <div class="ticket-print-card-body">
+                    <div class="ticket-print-row" style="margin-bottom: 5px;">
+                        <span class="ticket-print-label" style="width: 120px;">Resolution Status:</span>
+                        <span class="ticket-print-value" id="print-ticket-resolution-status">Pending technician resolution</span>
+                    </div>
+                    <div>
+                        <span class="ticket-print-label" style="display: block; margin-bottom: 3px;">Resolution Notes:</span>
+                        <div class="ticket-print-text-box" id="print-ticket-resolution-notes">No resolution recorded yet.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Official Signatures & Verification -->
+            <div class="ticket-print-signatures">
+                <div class="ticket-print-sign-box">
+                    <div class="ticket-print-sign-role">1. Department / Requesting Officer</div>
+                    <div class="ticket-print-sign-line"></div>
+                    <div class="ticket-print-sign-meta">
+                        <div><strong>Name:</strong> <span id="print-ticket-sign-worker">—</span></div>
+                        <div><strong>Date:</strong> ________________________</div>
+                    </div>
+                </div>
+
+                <div class="ticket-print-sign-box">
+                    <div class="ticket-print-sign-role">2. ICT Technical Officer</div>
+                    <div class="ticket-print-sign-line"></div>
+                    <div class="ticket-print-sign-meta">
+                        <div><strong>Name:</strong> <span id="print-ticket-sign-tech">—</span></div>
+                        <div><strong>Date:</strong> ________________________</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="ticket-print-footer">
+                <div class="ticket-print-footer-brand">Sri Lanka Railways — Support Ticket Summary</div>
+            </footer>
+        </div>
+    </section>
+
+    <dialog id="department-reject-dialog" class="review-dialog" aria-labelledby="department-reject-title">
+        <form id="department-reject-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Department Review</span>
+                <h2 id="department-reject-title">Reject Subject Ticket</h2>
+                <p id="department-reject-ticket-info" class="small-muted">Enter the reason for returning this ticket.</p>
+            </div>
+            <div class="dialog-body">
+                <div class="form-group">
+                    <label for="department-reject-reason">Reason for rejection <span class="required-mark">*</span></label>
+                    <textarea id="department-reject-reason" rows="4" minlength="5" maxlength="2000" required
+                        placeholder="Explain why this ticket cannot be forwarded to the administrator queue."></textarea>
+                </div>
+                <p id="department-reject-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-department-reject" type="button">Cancel</button>
+                <button class="danger-button" id="confirm-department-reject" type="submit">Reject Ticket</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal Dialog: Review Resolution -->
+    <dialog id="review-dialog" class="review-dialog">
+        <form id="review-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Resolution Sign-off</span>
+                <h2 id="review-title">Review Ticket Resolution</h2>
+                <p class="small-muted">The technician marked this issue as fixed. Confirm the resolution to formally close this ticket, or return it for additional repair.</p>
+            </div>
+
+            <div class="dialog-body">
+                <div class="resolution-summary-card">
+                    <span class="resolution-label">Technician Resolution Summary:</span>
+                    <p id="review-summary" class="review-summary"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="reopen-reason">Reason for Reopening <span class="required-mark">* (Only if rejecting fix)</span></label>
+                    <textarea id="reopen-reason" rows="3" maxlength="2000" placeholder="Describe what symptoms remain unresolved or what additional repair is required."></textarea>
+                </div>
+
+                <p id="review-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-review" type="button">Cancel</button>
+                <button class="danger-button" id="reopen-ticket" type="submit">↩ Issue Persists — Reopen Ticket</button>
+                <button class="primary-button btn-success" id="accept-resolution" type="button">Confirm Fixed &amp; Close Ticket</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal Dialog: Reopen Closed Ticket -->
+    <dialog id="reopen-closed-dialog" class="review-dialog" aria-labelledby="reopen-closed-title">
+        <form id="reopen-closed-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Ticket Reopening</span>
+                <h2 id="reopen-closed-title">Reopen Closed Ticket</h2>
+                <p class="small-muted">The same issue has returned. Reopening will notify the assigned technician to resume work.</p>
+            </div>
+            <div class="dialog-body">
+                <div class="form-group">
+                    <label for="reopen-closed-reason">Why does this ticket need to be reopened? <span class="required-mark">*</span></label>
+                    <textarea id="reopen-closed-reason" rows="4" maxlength="2000" required placeholder="Describe what symptoms recurred or why the issue has returned..."></textarea>
+                </div>
+                <p id="reopen-closed-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-reopen-closed" type="button">Cancel</button>
+                <button class="danger-button" id="confirm-reopen-closed" type="submit">Confirm Reopen Ticket</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal Dialog: Hardware Scanner -->
+    <dialog id="scanner-dialog" class="scanner-dialog" aria-labelledby="scanner-title">
+        <div class="scanner-content">
+            <div class="dialog-header">
+                <span class="dialog-badge">Hardware Scanner</span>
+                <h2 id="scanner-title">Scan Asset Barcode or QR Code</h2>
+                <p class="small-muted">Align the asset's barcode or QR code within the scanner viewfinder.</p>
+            </div>
+
+            <div class="camera-frame">
+                <video id="scanner-video" playsinline muted aria-label="Camera preview for barcode scanning"></video>
+                <div class="camera-guide" aria-hidden="true">
+                    <span class="guide-corner tl"></span>
+                    <span class="guide-corner tr"></span>
+                    <span class="guide-corner bl"></span>
+                    <span class="guide-corner br"></span>
+                    <div class="guide-laser"></div>
+                </div>
+            </div>
+
+            <p id="scanner-message" class="form-message scanner-status" role="status" aria-live="polite">Initializing camera…</p>
+
+            <div class="scanner-actions">
+                <button class="secondary-button" id="close-scanner" type="button">Close Scanner</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Modal Dialog: Dispatch Equipment to Central Workshop (AO/BO) -->
+    <dialog id="dispatch-device-dialog" class="review-dialog" aria-labelledby="dispatch-device-title" style="max-width: 580px; width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow: hidden; padding: 0;">
+        <form id="dispatch-device-form" style="display: flex; flex-direction: column; height: 100%; max-height: calc(100vh - 40px); margin: 0; overflow: hidden;">
+            <div class="dialog-header" style="flex-shrink: 0; padding: 18px 24px 14px;">
+                <span class="dialog-badge">Physical Custody Transfer</span>
+                <h2 id="dispatch-device-title">Dispatch Equipment to ICT Workshop</h2>
+                <p class="small-muted">Record the carrier / staff member transporting the equipment to GMR Office ICT Branch and generate the official ticket.</p>
+            </div>
+            <div class="dialog-body" style="overflow-y: auto; flex: 1 1 auto; min-height: 0; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px;">
+                <input type="hidden" id="dispatch-ticket-id" name="ticket_id">
+                <div id="dispatch-handover-summary" style="padding: 10px 14px; background: #faf8f6; border: 1px solid #dcd7d2; border-radius: 6px; font-size: 13px;">
+                    Loading technician request details...
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="dispatch-carrier-name">Carrier / Transporting Staff Member <span class="required-mark">*</span></label>
+                        <input id="dispatch-carrier-name" name="carrier_name" required maxlength="150" placeholder="Full name of staff carrying equipment">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="dispatch-carrier-phone">Carrier Contact Phone</label>
+                        <input id="dispatch-carrier-phone" name="carrier_phone" type="tel" maxlength="25" placeholder="e.g. 071-2345678">
+                    </div>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="dispatch-notes">Package Contents &amp; Transport Notes</label>
+                    <textarea id="dispatch-notes" name="notes" rows="2" maxlength="500" placeholder="e.g. CPU casing with power cable and adapter. Sealed in transit bag." style="resize: vertical; min-height: 52px;"></textarea>
+                </div>
+                <p id="dispatch-dialog-message" class="form-message" role="status" aria-live="polite" style="margin: 0;"></p>
+            </div>
+            <div class="dialog-actions" style="flex-shrink: 0; position: sticky; bottom: 0; background: #faf8f6; border-top: 1px solid #dcd7d2; padding: 12px 24px; display: flex; justify-content: flex-end; gap: 10px; z-index: 10;">
+                <button class="secondary-button" id="cancel-dispatch-device" type="button">Cancel</button>
+                <button class="primary-button" id="confirm-dispatch-device" type="submit">Confirm Dispatch</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal Dialog: Confirm Device Collection & Verification (AO/BO) -->
+    <dialog id="confirm-collection-dialog" class="review-dialog" aria-labelledby="confirm-collect-title" style="max-width: 580px; width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 40px); overflow: hidden; padding: 0;">
+        <form id="confirm-collection-form" style="display: flex; flex-direction: column; height: 100%; max-height: calc(100vh - 40px); margin: 0; overflow: hidden;">
+            <div class="dialog-header" style="flex-shrink: 0; padding: 18px 24px 14px;">
+                <span class="dialog-badge">Equipment Return</span>
+                <h2 id="confirm-collect-title">Confirm Equipment Collection &amp; Verification</h2>
+                <p class="small-muted">Confirm collection, then close the ticket if the device works or reopen it if the defect remains.</p>
+            </div>
+            <div class="dialog-body" style="overflow-y: auto; flex: 1 1 auto; min-height: 0; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px;">
+                <input type="hidden" id="collect-ticket-id" name="ticket_id">
+                <div id="collect-ticket-summary" style="padding: 10px 14px; background: #faf8f6; border: 1px solid #dcd7d2; border-radius: 6px; font-size: 13px;">
+                    Loading repair resolution details...
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="collect-received-by">Collected &amp; Verified By <span class="required-mark">*</span></label>
+                        <input id="collect-received-by" name="received_by_name" required maxlength="150" placeholder="Staff member name">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="collect-employee-no">Employee Number</label>
+                        <input id="collect-employee-no" name="received_by_employee_no" maxlength="50" placeholder="e.g. EMP-1042">
+                    </div>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="collect-is-working">Device Operational Status <span class="required-mark">*</span></label>
+                    <select id="collect-is-working" name="is_working" required>
+                        <option value="yes" selected>Confirmed Working - Close Ticket</option>
+                        <option value="no">Defect Remains / Not Operational - Reopen Ticket</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <label for="collect-notes">Verification Notes <span id="collect-notes-required" class="required-mark" hidden>* Required to reopen</span></label>
+                    <textarea id="collect-notes" name="notes" rows="2" maxlength="500" placeholder="e.g. Device returned in clean condition, booted up and tested with railway network." style="resize: vertical; min-height: 52px;"></textarea>
+                </div>
+                <p id="collect-dialog-message" class="form-message" role="status" aria-live="polite" style="margin: 0;"></p>
+            </div>
+            <div class="dialog-actions" style="flex-shrink: 0; position: sticky; bottom: 0; background: #faf8f6; border-top: 1px solid #dcd7d2; padding: 12px 24px; display: flex; justify-content: flex-end; gap: 10px; z-index: 10;">
+                <button class="secondary-button" id="cancel-confirm-collection" type="button">Cancel</button>
+                <button class="primary-button btn-success" id="submit-confirm-collection" type="submit">Confirm Collection &amp; Close Ticket</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="edit-subject-account-dialog" class="review-dialog" aria-labelledby="edit-subject-account-title">
+        <form id="edit-subject-account-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Subject Account</span>
+                <h2 id="edit-subject-account-title">Edit Subject Account</h2>
+                <p class="small-muted">Update this account's name, username, or email. Department access remains unchanged.</p>
+            </div>
+            <div class="dialog-body">
+                <input id="edit-subject-account-id" name="user_id" type="hidden">
+                <div class="form-group">
+                    <label for="edit-subject-org-unit">Assigned branch / department</label>
+                    <input id="edit-subject-org-unit" class="form-control" type="text" readonly disabled style="background-color: var(--slr-surface-subtle, #f6f4f1); color: var(--slr-text-muted, #645c58); cursor: not-allowed;">
+                    <small class="small-muted">Subject accounts are registered under your branch only.</small>
+                </div>
+                <div class="form-group">
+                    <label for="edit-subject-full-name">Full name <span class="required-mark">*</span></label>
+                    <input id="edit-subject-full-name" name="full_name" maxlength="150" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-subject-username">Username <span class="required-mark">*</span></label>
+                    <input id="edit-subject-username" name="username" minlength="3" maxlength="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-subject-email">Email address <span class="required-mark">*</span></label>
+                    <input id="edit-subject-email" name="email" type="email" maxlength="255" required>
+                </div>
+                <p id="edit-subject-account-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-edit-subject-account" type="button">Cancel</button>
+                <button class="primary-button" id="save-subject-account" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="reset-subject-password-dialog" class="review-dialog" aria-labelledby="reset-subject-password-title">
+        <form id="reset-subject-password-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Subject Account</span>
+                <h2 id="reset-subject-password-title">Reset Password</h2>
+                <p id="reset-subject-password-user" class="small-muted"></p>
+            </div>
+            <div class="dialog-body">
+                <input id="reset-subject-password-id" name="user_id" type="hidden">
+                <div class="form-group">
+                    <label for="reset-subject-password">New password <span class="required-mark">*</span></label>
+                    <input id="reset-subject-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+                    <small class="small-muted">Use 8–72 characters and provide the new password securely.</small>
+                </div>
+                <p id="reset-subject-password-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-reset-subject-password" type="button">Cancel</button>
+                <button class="primary-button" id="save-subject-password" type="submit">Reset Password</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="deactivate-subject-account-dialog" class="review-dialog" aria-labelledby="deactivate-subject-account-title">
+        <form id="deactivate-subject-account-form">
+            <div class="dialog-header">
+                <span class="dialog-badge">Subject Account</span>
+                <h2 id="deactivate-subject-account-title">Deactivate Account</h2>
+                <p id="deactivate-subject-account-user" class="small-muted"></p>
+            </div>
+            <div class="dialog-body">
+                <input id="deactivate-subject-account-id" name="user_id" type="hidden">
+                <p>This account will no longer be able to sign in. Its tickets and history will be retained.</p>
+                <p id="deactivate-subject-account-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button class="secondary-button" id="cancel-deactivate-subject-account" type="button">Cancel</button>
+                <button class="danger-button" id="confirm-deactivate-subject-account" type="submit">Deactivate</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="ticket-asset-confirm-dialog" class="review-dialog asset-confirmation-dialog" aria-labelledby="ticket-asset-confirm-title">
+        <div class="asset-confirmation-panel">
+            <header class="asset-confirmation-header">
+                <p class="asset-confirmation-kicker">Device confirmation</p>
+                <h2 id="ticket-asset-confirm-title" data-asset-confirm-title>Confirm selected device</h2>
+            </header>
+            <div class="asset-confirmation-body">
+                <p class="asset-confirmation-status" data-asset-confirm-status role="status" aria-live="polite"></p>
+                <div class="asset-confirmation-layout">
+                    <div class="asset-confirmation-photo-wrap">
+                        <img data-asset-confirm-photo alt="" hidden>
+                        <p data-asset-confirm-photo-note>No reference photo is on file.</p>
+                    </div>
+                    <dl class="asset-confirmation-specifications" data-asset-confirm-specifications></dl>
+                </div>
+                <p class="asset-confirmation-question" data-asset-confirm-question hidden>Is this the item you want to report?</p>
+            </div>
+            <footer class="asset-confirmation-actions">
+                <button class="secondary-button" type="button" data-asset-confirm-no>No, Reselect</button>
+                <button class="primary-button" type="button" data-asset-confirm-yes disabled>Yes, Confirm</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <dialog id="ticket-submission-confirmation-dialog" class="review-dialog ticket-detail-dialog" aria-labelledby="ticket-submission-confirmation-title" aria-describedby="ticket-submission-confirmation-message">
+        <div class="dialog-header">
+            <span class="dialog-badge">Before submission</span>
+            <h2 id="ticket-submission-confirmation-title">Review Ticket Details</h2>
+            <p id="ticket-submission-confirmation-message" class="small-muted">Check the details below. Return to the form if anything needs correcting.</p>
+        </div>
+        <div class="dialog-body">
+            <dl id="ticket-submission-confirmation-details" class="ticket-detail-grid"></dl>
+        </div>
+        <div class="dialog-actions">
+            <button class="secondary-button" id="ticket-submission-confirmation-cancel" type="button">Return to form</button>
+            <button class="primary-button" id="ticket-submission-confirmation-confirm" type="button">Confirm and Submit Ticket</button>
+        </div>
+    </dialog>
+
+    <dialog id="department-asset-detail-dialog" class="ticket-inspect-dialog department-asset-view-dialog" aria-labelledby="department-asset-detail-title">
+        <div class="dialog-content">
+            <header class="department-asset-view-header">
+                <div class="department-asset-view-heading">
+                    <div class="department-asset-view-title-row">
+                        <h2 id="department-asset-detail-title">Asset dossier</h2>
+                        <div class="department-asset-view-badges">
+                            <span id="department-asset-detail-condition"></span>
+                            <span id="department-asset-detail-lifecycle"></span>
+                        </div>
+                    </div>
+                    <p id="department-asset-detail-subtitle"></p>
+                </div>
+                <button class="btn-inspect-close" id="x-close-department-asset-detail" type="button" aria-label="Close dialog">&times;</button>
+            </header>
+            <div class="department-asset-view-body">
+                <p id="department-asset-detail-message" class="form-message" role="status" aria-live="polite"></p>
+                <dl id="department-asset-detail-fields" class="asset-detail-fields"></dl>
+                <section class="asset-repair-history-section" aria-labelledby="department-asset-repair-heading">
+                    <div class="asset-repair-history-header">
+                        <h3 id="department-asset-repair-heading">Repair &amp; Maintenance History</h3>
+                        <span id="department-asset-repair-count" class="count-pill">0</span>
+                    </div>
+                    <div id="department-asset-repair-history" class="repair-history-list"></div>
+                </section>
+            </div>
+            <footer class="ticket-inspect-footer department-asset-view-footer">
+                <div class="modal-left-actions">
+                    <button class="secondary-button" id="edit-department-asset-detail" type="button" disabled>Edit</button>
+                    <button class="danger-button" id="delete-department-asset-detail" type="button" disabled>Delete</button>
+                    <button class="secondary-button" id="transfer-department-asset" type="button" disabled>Transfer Asset</button>
+                    <button class="secondary-button" id="return-department-asset" type="button" hidden>Confirm Return</button>
+                </div>
+                <button class="btn-inspect-dismiss" id="close-department-asset-detail" type="button">Close</button>
+            </footer>
+        </div>
+    </dialog>
+    <dialog id="asset-transfer-dialog" class="review-dialog" aria-labelledby="asset-transfer-title">
+        <form id="asset-transfer-form" class="dialog-content" novalidate>
+            <div class="dialog-header">
+                <h2 id="asset-transfer-title">Transfer Asset</h2>
+                <p>Permanent transfers change ownership. Temporary loans keep the original owner and require return confirmation. AO/BO requests take effect only after Admin approval.</p>
+            </div>
+            <div class="dialog-body">
+                <fieldset class="asset-transfer-types">
+                    <legend>Transfer type</legend>
+                    <label><input type="radio" name="transfer_type" value="permanent" checked> Permanent transfer</label>
+                    <label><input type="radio" name="transfer_type" value="temporary"> Temporary loan</label>
+                </fieldset>
+                <label for="asset-transfer-parent">Department / sub-department</label>
+                <select id="asset-transfer-parent" required></select>
+                <label for="asset-transfer-branch">Destination branch</label>
+                <select id="asset-transfer-branch" required></select>
+                <div id="asset-transfer-temporary-fields" hidden>
+                    <label for="asset-transfer-due-date">Return-by date</label>
+                    <input id="asset-transfer-due-date" type="date">
+                    <p class="small-muted">Choose a date from 1 to 14 days from today. The system will notify both branches when due.</p>
+                </div>
+                <p id="asset-transfer-message" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancel-asset-transfer-dialog">Cancel</button>
+                <button type="submit" class="primary-button">Transfer Asset</button>
+            </div>
+        </form>
+    </dialog>
+    <section id="department-assets-print-sheet" aria-labelledby="department-assets-print-title" hidden>
+        <h1 id="department-assets-print-title">Sri Lanka Railways — Department Asset Inventory</h1>
+        <p id="department-assets-print-meta"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Serial number</th>
+                    <th scope="col">Manufacturer</th>
+                    <th scope="col">Model</th>
+                    <th scope="col">Warranty expiry</th>
+                    <th scope="col">Condition</th>
+                    <th scope="col">Lifecycle</th>
+                    <th scope="col">Registered</th>
+                </tr>
+            </thead>
+            <tbody id="department-assets-print-body"></tbody>
+        </table>
+    </section>
+    <script src="js/core/asset-transfers.js?v=2" defer></script>
+</body>
+</html>

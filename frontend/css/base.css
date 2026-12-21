@@ -1,0 +1,100 @@
+/**
+ * Sri Lanka Railways ICT Support & Maintenance System
+ * Base CSS: Resets, Typography Baseline, and Global Tokens
+ */
+
+@import "tokens.css";
+
+:root {
+    color-scheme: light;
+    font-family: var(--font-sans, "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+    font-optical-sizing: auto;
+    color: var(--slr-text);
+    background: var(--slr-bg);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: var(--slr-bg);
+    color: var(--slr-text);
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0;
+    color: var(--slr-maroon-dark);
+    font-family: var(--font-heading, "Inter Tight", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif);
+    font-optical-sizing: auto;
+    font-weight: var(--font-semibold);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--text-xl);
+    line-height: 1.3333;
+}
+h2 {
+    font-size: var(--text-lg);
+    line-height: 1.35;
+}
+h3 { font-size: var(--text-md); }
+h4 { font-size: var(--text-base); }
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--space-3);
+}
+
+a {
+    color: var(--slr-maroon);
+    text-decoration: underline;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--slr-maroon-dark);
+}
+
+button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+code, kbd, samp, pre {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

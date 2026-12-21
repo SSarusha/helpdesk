@@ -1,0 +1,10 @@
+# Sri Lanka Railways ICT Support System
+# Deny all direct web access to backend source, configuration, and storage files.
+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>
